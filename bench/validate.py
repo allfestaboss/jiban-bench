@@ -97,15 +97,28 @@ def check(ans: dict) -> list[str]:
 
 def main() -> int:
     ans = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-    problems = check(ans)
-    if not problems:
-        print("自己整合: OK（式どうしは噛み合っている）")
-        print("※ 与件との整合と判定対象土層の選定は検査していない。正解の保証ではない。")
-        return 0
-    print(f"自己整合: NG（{len(problems)}件）")
-    for p in problems:
-        print("  -", p)
-    return 1
+    # 単一ケース形（トップレベルに points）も多ケース形（results[]）も受ける
+    cases = ans.get("results") or [ans]
+    total = 0
+    for c in cases:
+        label = (f"{c.get('boring_id')} {c.get('seismic_id')}: "
+                 if c.get("boring_id") is not None else "")
+        c = {**c, "khg": c.get("khg", ans.get("khg"))}
+        problems = check(c)
+        total += len(problems)
+        if problems:
+            print(f"{label}自己整合 NG（{len(problems)}件）")
+            for x in problems:
+                print("    -", x)
+        else:
+            print(f"{label}自己整合 OK")
+    print()
+    if total:
+        print(f"自己整合: NG（全{len(cases)}ケース中 {total}件の指摘）")
+        return 1
+    print(f"自己整合: OK（全{len(cases)}ケース、式どうしは噛み合っている）")
+    print("※ 与件との整合と判定対象土層の選定は検査していない。正解の保証ではない。")
+    return 0
 
 
 if __name__ == "__main__":

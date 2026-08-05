@@ -71,11 +71,20 @@ class WaterLevel:
 
 @dataclass
 class FinesContent:
-    """土質試験の細粒分含有率 Fc。"""
+    """土質試験の細粒分含有率 Fc と粒径。
+
+    Fc は2つの入り方がある。実データで両方確認した。
+      (a) その他/項目名 = "細粒分含有率 Fc (%)" に直接
+      (b) 粒度要素の粒度組成から導く（シルト分+粘土分、または 100-礫分-砂分）
+    (b) しか無い試料があるので、(a) だけ見ていると Fc を取りこぼす。
+    """
 
     top_depth: float
     bottom_depth: float
     fc: float  # %
+    source: str = "その他"  # "その他" | "粒度"
+    d50: float | None = None  # mm
+    d10: float | None = None  # mm
 
     @property
     def mid_depth(self) -> float:
@@ -102,16 +111,20 @@ class Boring:
                 return layer
         return None
 
-    def fc_at(self, depth: float, tolerance: float = 0.3) -> float | None:
-        """深度に対応する細粒分含有率。
+    def fines_at(self, depth: float, tolerance: float = 0.3) -> FinesContent | None:
+        """深度に対応する土質試験の粒度データ。
 
         土質試験の試料は標準貫入試験のサンプラーから採るので、
         試験区間と深度はほぼ一致する。tolerance はその許容差。
         """
         for f in self.fines:
             if f.top_depth - tolerance <= depth <= f.bottom_depth + tolerance:
-                return f.fc
+                return f
         return None
+
+    def fc_at(self, depth: float, tolerance: float = 0.3) -> float | None:
+        f = self.fines_at(depth, tolerance)
+        return None if f is None else f.fc
 
 
 def _dms(node: ET.Element, prefix: str) -> float | None:
@@ -163,15 +176,46 @@ def load(boring_path: Path, soiltest_path: Path | None = None) -> Boring:
             bottom = _num(sample, "下端深度")
             if top is None or bottom is None:
                 continue
+
+            # (a) その他 の自由記述
+            fc = None
             for other in info.findall("その他"):
                 name = (other.findtext("項目名") or "").strip()
                 if "細粒分含有率" not in name:
                     continue
                 try:
-                    value = float((other.findtext("試験値") or "").strip())
+                    fc = float((other.findtext("試験値") or "").strip())
                 except ValueError:
-                    continue
-                fines.append(FinesContent(top_depth=top, bottom_depth=bottom, fc=value))
+                    pass
+
+            # (b) 粒度要素。-1 は欠測マーカー。
+            grain = info.find("粒度")
+            d50 = d10 = None
+            if grain is not None:
+                def g(tag):
+                    v = _num(grain, tag)
+                    return None if v is None or v < 0 else v
+
+                d50, d10 = g("D50"), g("D10")
+                if fc is None:
+                    silt, clay = g("シルト分"), g("粘土分")
+                    gravel, sand = g("礫分"), g("砂分")
+                    if silt is not None and clay is not None:
+                        fc = silt + clay
+                    elif gravel is not None and sand is not None:
+                        fc = 100.0 - gravel - sand
+
+            if fc is None:
+                continue
+            fines.append(
+                FinesContent(
+                    top_depth=top, bottom_depth=bottom, fc=fc,
+                    source="その他" if info.findall("その他") and any(
+                        "細粒分含有率" in (o.findtext("項目名") or "") for o in info.findall("その他")
+                    ) else "粒度",
+                    d50=d50, d10=d10,
+                )
+            )
 
     return Boring(
         survey_name=_text(root, ".//調査名"),

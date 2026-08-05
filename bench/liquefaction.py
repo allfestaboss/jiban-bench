@@ -26,6 +26,9 @@ MAX_DEPTH = 20.0
 MAX_WATER_TABLE = 10.0
 # 細粒分含有率の上限（示方書：FC 35%以下、超える場合は Ip 15以下）
 MAX_FC = 35.0
+# 判定対象土層の条件3（示方書：D50 10mm以下 かつ D10 1mm以下）
+MAX_D50 = 10.0
+MAX_D10 = 1.0
 
 
 @dataclass
@@ -153,6 +156,8 @@ class Result:
     points: list[PointResult]
     pl: float
     sublayers: list[tuple[float, float, float]] = field(default_factory=list)
+    pl_depth_limit: float = MAX_DEPTH
+    pl_is_partial: bool = False
 
     @property
     def targets(self) -> list[PointResult]:
@@ -164,6 +169,7 @@ def _screen(
 ) -> tuple[bool, str]:
     """判定対象土層の3条件。示方書 V。"""
     depth = spt.mid_depth
+    grain = boring.fines_at(depth)
     if profile.water_table > MAX_WATER_TABLE:
         return False, f"地下水位 {profile.water_table}m が地表面から10mを超える"
     if depth > MAX_DEPTH:
@@ -178,6 +184,12 @@ def _screen(
     if fc > MAX_FC:
         # Ip があれば Ip<=15 で救済されるが、この要領のデータには Ip が無い
         return False, f"FC={fc}% が35%を超える（Ip未取得のため対象外）"
+    # 条件3。粒度試験がある試料だけ検査できる。無い場合は満たすものとして通す。
+    if grain is not None:
+        if grain.d50 is not None and grain.d50 > MAX_D50:
+            return False, f"D50={grain.d50}mm が10mmを超える"
+        if grain.d10 is not None and grain.d10 > MAX_D10:
+            return False, f"D10={grain.d10}mm が1mmを超える"
     return True, ""
 
 
@@ -226,13 +238,23 @@ def evaluate(boring: Boring, profile: Profile, seismic: Seismic) -> Result:
             )
         )
 
-    sublayers = _sublayers(points)
-    return Result(points=points, pl=_pl(sublayers), sublayers=sublayers)
+    # PL の積分はボーリングの届いている深さまで。孔底より下はデータが無いので
+    # 外挿しない。孔長が20mに満たない孔の PL は部分値になる。
+    limit = MAX_DEPTH
+    partial = False
+    if boring.total_length is not None and boring.total_length < MAX_DEPTH:
+        limit = boring.total_length
+        partial = True
+    sublayers = _sublayers(points, limit)
+    return Result(points=points, pl=_pl(sublayers), sublayers=sublayers,
+                  pl_depth_limit=limit, pl_is_partial=partial)
 
 
-def _sublayers(points: list[PointResult]) -> list[tuple[float, float, float]]:
+def _sublayers(points: list[PointResult], limit: float = MAX_DEPTH) -> list[tuple[float, float, float]]:
     """FL を深さ方向に持つ小層に割り付ける。境界は隣り合う試験深度の中点。
 
+    limit より深い区間は切り捨てる。孔底より下を外挿すると、
+    ボーリングしていない深さから PL が出てしまう。
     戻り値は (上端, 下端, FL) の並び。FL>=1 は 1 に丸める（PL の定義）。
     """
     if not points:
@@ -241,9 +263,9 @@ def _sublayers(points: list[PointResult]) -> list[tuple[float, float, float]]:
     out: list[tuple[float, float, float]] = []
     for i, p in enumerate(points):
         top = 0.0 if i == 0 else (depths[i - 1] + depths[i]) / 2
-        bottom = MAX_DEPTH if i == len(points) - 1 else (depths[i] + depths[i + 1]) / 2
-        top = max(0.0, min(top, MAX_DEPTH))
-        bottom = max(0.0, min(bottom, MAX_DEPTH))
+        bottom = limit if i == len(points) - 1 else (depths[i] + depths[i + 1]) / 2
+        top = max(0.0, min(top, limit))
+        bottom = max(0.0, min(bottom, limit))
         if bottom <= top:
             continue
         fl = 1.0 if (p.fl is None or p.fl >= 1.0) else p.fl

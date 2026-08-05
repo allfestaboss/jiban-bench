@@ -33,6 +33,8 @@ def _one(boring_xml: str, soiltest_xml: str, water_table: float,
     return {
         "points": [dataclasses.asdict(p) for p in r.points],
         "pl": r.pl,
+        "pl_depth_limit": r.pl_depth_limit,
+        "pl_is_partial": r.pl_is_partial,
         "n_target": len(r.targets),
         "n_liquefy": sum(1 for p in r.targets if p.liquefies),
     }

@@ -368,6 +368,8 @@
     }
    ],
    "pl": 25.585277864213797,
+   "pl_depth_limit": 20.0,
+   "pl_is_partial": false,
    "n_target": 6,
    "n_liquefy": 6
   }
