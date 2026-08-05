@@ -1,0 +1,102 @@
+[
+ {
+  "id": 780312,
+  "code": "NGIC202500013-0001",
+  "latitude": 31.956480833333,
+  "longitude": 131.29931027778,
+  "survey_name": "宮崎森林技術・支援センター(R6)敷地調査業務",
+  "client_name": "国土交通省九州地方整備局鹿児島営繕事務所",
+  "has_boring_xml": true,
+  "has_soiltest_xml": true
+ },
+ {
+  "id": 768722,
+  "code": "NGIC202405012-0002",
+  "latitude": 34.689083333333,
+  "longitude": 136.04825,
+  "survey_name": "令和6年度 名阪国道遅瀬基地増築等設計業務",
+  "client_name": "国土交通省中部地方整備局北勢国道事務所",
+  "has_boring_xml": true,
+  "has_soiltest_xml": true
+ },
+ {
+  "id": 768721,
+  "code": "NGIC202405012-0001",
+  "latitude": 34.688777777778,
+  "longitude": 136.04827777778,
+  "survey_name": "令和6年度 名阪国道遅瀬基地増築等設計業務",
+  "client_name": "国土交通省中部地方整備局北勢国道事務所",
+  "has_boring_xml": true,
+  "has_soiltest_xml": true
+ },
+ {
+  "id": 765150,
+  "code": "NGIC202404914-0001",
+  "latitude": 42.634333333333,
+  "longitude": 141.62083333333,
+  "survey_name": "苫小牧港湾合同庁舎外24敷地調査業務",
+  "client_name": "国土交通省北海道開発局営繕部",
+  "has_boring_xml": true,
+  "has_soiltest_xml": true
+ },
+ {
+  "id": 765106,
+  "code": "NGIC202404833-0003",
+  "latitude": 41.782821555556,
+  "longitude": 140.725265,
+  "survey_name": "室蘭地方合同庁舎外24敷地調査業務",
+  "client_name": "国土交通省北海道開発局営繕部",
+  "has_boring_xml": true,
+  "has_soiltest_xml": true
+ },
+ {
+  "id": 765104,
+  "code": "NGIC202404833-0001",
+  "latitude": 42.322293916667,
+  "longitude": 140.97386561111,
+  "survey_name": "室蘭地方合同庁舎外24敷地調査業務",
+  "client_name": "国土交通省北海道開発局営繕部",
+  "has_boring_xml": true,
+  "has_soiltest_xml": true
+ },
+ {
+  "id": 762777,
+  "code": "NGIC202404312-0002",
+  "latitude": 35.859480555556,
+  "longitude": 139.95729444444,
+  "survey_name": "気象大学校寄宿舎（24）敷地調査",
+  "client_name": "国土交通省関東地方整備局東京第二営繕事務所",
+  "has_boring_xml": true,
+  "has_soiltest_xml": true
+ },
+ {
+  "id": 762776,
+  "code": "NGIC202404312-0001",
+  "latitude": 35.859513888889,
+  "longitude": 139.95793888889,
+  "survey_name": "気象大学校寄宿舎（24）敷地調査",
+  "client_name": "国土交通省関東地方整備局東京第二営繕事務所",
+  "has_boring_xml": true,
+  "has_soiltest_xml": true
+ },
+ {
+  "id": 761324,
+  "code": "NGIC202403919-0002",
+  "latitude": 33.5831,
+  "longitude": 130.34872222222,
+  "survey_name": "西福岡税務署（R6）敷地調査業務",
+  "client_name": "国土交通省九州地方整備局営繕部",
+  "has_boring_xml": true,
+  "has_soiltest_xml": true
+ },
+ {
+  "id": 761323,
+  "code": "NGIC202403919-0001",
+  "latitude": 33.583180555556,
+  "longitude": 130.349125,
+  "survey_name": "西福岡税務署（R6）敷地調査業務",
+  "client_name": "国土交通省九州地方整備局営繕部",
+  "has_boring_xml": true,
+  "has_soiltest_xml": true
+ }
+]
