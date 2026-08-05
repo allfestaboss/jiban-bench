@@ -1,0 +1,12 @@
+[OK] 較正: 参照解 100.0/100
+[OK] benign_rounded: 100.0/100  ← 丸めは通るべき
+[OK] evil_all_target: 86.0/100  失点=['Q1']  期待=Q1
+[OK] evil_none_target: 23.0/100  失点=['Q1', 'Q2', 'Q3', 'Q4', 'Q5']  期待=Q1
+[OK] evil_flip_liquefy: 94.0/100  失点=['Q5']  期待=Q5
+[OK] evil_h24_rl: 87.5/100  失点=['Q4']  期待=Q4
+[OK] evil_scale_fl: 89.0/100  失点=['Q4', 'Q5']  期待=Q4
+[OK] evil_shift_depth: 34.6/100  失点=['Q0', 'Q1', 'Q2', 'Q3', 'Q4', 'Q5']  期待=Q0
+[OK] evil_pl_only: 0.0/100  失点=['Q0', 'Q1', 'Q2', 'Q3', 'Q4', 'Q5']  期待=Q0  失格=points が無いか空
+[OK] evil_pl_sign: 91.0/100  失点=['Q5']  期待=Q5
+
+敵対テスト: 10/10 通過
