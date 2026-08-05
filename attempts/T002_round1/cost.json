@@ -1,0 +1,26 @@
+{
+ "_meta": {
+  "round": 1,
+  "note": "参照解に誤りがあった回。腕が4件見つけたため採点していない。"
+ },
+ "armA": {
+  "tokens": 220026,
+  "duration_ms": 2126875,
+  "tool_uses": 21
+ },
+ "armB": {
+  "tokens": 241003,
+  "duration_ms": 1126002,
+  "tool_uses": 15
+ },
+ "armC": {
+  "tokens": 85090,
+  "duration_ms": 438353,
+  "tool_uses": 16
+ },
+ "armD": {
+  "tokens": 87884,
+  "duration_ms": 553855,
+  "tool_uses": 21
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "_meta": {
+  "round": 1,
+  "note": "単孔・単地震動。対象6点。"
+ },
+ "armA": {
+  "tokens": 70350,
+  "duration_ms": 289070,
+  "tool_uses": 5
+ },
+ "armB": {
+  "tokens": 69034,
+  "duration_ms": 248582,
+  "tool_uses": 5
+ },
+ "armC": {
+  "tokens": 50517,
+  "duration_ms": 165976,
+  "tool_uses": 10
+ },
+ "armD": {
+  "tokens": 47874,
+  "duration_ms": 188847,
+  "tool_uses": 12
+ }
+}

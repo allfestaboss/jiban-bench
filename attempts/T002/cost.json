@@ -1,0 +1,26 @@
+{
+ "_meta": {
+  "round": 2,
+  "note": "規則を7項目に明示して回し直した回。"
+ },
+ "armA": {
+  "tokens": 205973,
+  "duration_ms": 882162,
+  "tool_uses": 16
+ },
+ "armB": {
+  "tokens": 228384,
+  "duration_ms": 926941,
+  "tool_uses": 13
+ },
+ "armC": {
+  "tokens": 88680,
+  "duration_ms": 445391,
+  "tool_uses": 22
+ },
+ "armD": {
+  "tokens": 91713,
+  "duration_ms": 407429,
+  "tool_uses": 16
+ }
+}
