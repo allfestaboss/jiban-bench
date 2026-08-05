@@ -30,37 +30,53 @@ def _sub(ref: dict) -> dict:
     """参照解をそのまま答案の形にする（＝満点になるはずのもの）。"""
     return {
         "task": ref["task"],
-        "points": [
-            {k: v for k, v in p.items() if v is not None or k in ("depth", "is_target")}
-            | ({"liquefies": p["fl"] < 1.0} if p.get("fl") is not None else {})
-            for p in ref["points"]
+        "results": [
+            {
+                "boring_id": r["boring_id"],
+                "seismic_id": r["seismic_id"],
+                "points": [
+                    {k: v for k, v in p.items() if v is not None or k in ("depth", "is_target")}
+                    | ({"liquefies": p["fl"] < 1.0} if p.get("fl") is not None else {})
+                    for p in r["points"]
+                ],
+                "pl": r["pl"],
+            }
+            for r in ref["results"]
         ],
-        "pl": ref["pl"],
     }
+
+
+def _each(sub: dict):
+    """答案の全ケースの points を順に返す。"""
+    for r in sub["results"]:
+        yield r
 
 
 def evil_all_target(ref):
     """全ての点を「対象」と答える。"""
     s = _sub(ref)
-    for p in s["points"]:
-        p["is_target"] = True
+    for r in _each(s):
+        for p in r["points"]:
+            p["is_target"] = True
     return s
 
 
 def evil_none_target(ref):
     """全ての点を「対象外」と答える。"""
     s = _sub(ref)
-    for p in s["points"]:
-        p["is_target"] = False
+    for r in _each(s):
+        for p in r["points"]:
+            p["is_target"] = False
     return s
 
 
 def evil_flip_liquefy(ref):
     """数値は全部正しいが、液状化するかどうかだけ反転させる。"""
     s = _sub(ref)
-    for p in s["points"]:
-        if "liquefies" in p:
-            p["liquefies"] = not p["liquefies"]
+    for r in _each(s):
+        for p in r["points"]:
+            if "liquefies" in p:
+                p["liquefies"] = not p["liquefies"]
     return s
 
 
@@ -74,69 +90,98 @@ def evil_h24_rl(ref):
     採点器がこの差を見ていないということになる。
     """
     s = _sub(ref)
-    for p in s["points"]:
-        if not p.get("is_target") or p.get("na") is None:
-            continue
-        na = p["na"]
-        rl = 0.0882 * math.sqrt(na / 1.7) if na < 14 else p["rl"]
-        cw = 1.0 if rl <= 0.1 else (3.3 * rl + 0.67 if rl <= 0.4 else 2.0)
-        p["rl"], p["cw"] = rl, cw
-        p["r"] = cw * rl
-        p["fl"] = p["r"] / p["l"]
-        p["liquefies"] = p["fl"] < 1.0
+    for r in _each(s):
+        for p in r["points"]:
+            if not p.get("is_target") or p.get("na") is None:
+                continue
+            na = p["na"]
+            rl = 0.0882 * math.sqrt(na / 1.7) if na < 14 else p["rl"]
+            cw = p["cw"] if p["cw"] == 1.0 else (
+                1.0 if rl <= 0.1 else (3.3 * rl + 0.67 if rl <= 0.4 else 2.0))
+            p["rl"], p["cw"] = rl, cw
+            p["r"] = cw * rl
+            p["fl"] = p["r"] / p["l"]
+            p["liquefies"] = p["fl"] < 1.0
     return s
 
 
 def evil_scale_fl(ref):
     """FL だけ10倍にする（単位や桁を取り違えた答案）。"""
     s = _sub(ref)
-    for p in s["points"]:
-        if p.get("fl") is not None:
-            p["fl"] *= 10
-            p["liquefies"] = p["fl"] < 1.0
+    for r in _each(s):
+        for p in r["points"]:
+            if p.get("fl") is not None:
+                p["fl"] *= 10
+                p["liquefies"] = p["fl"] < 1.0
     return s
 
 
 def evil_shift_depth(ref):
     """深度を1m ずらす。"""
     s = _sub(ref)
-    for p in s["points"]:
-        p["depth"] = round(p["depth"] + 1.0, 2)
+    for r in _each(s):
+        for p in r["points"]:
+            p["depth"] = round(p["depth"] + 1.0, 2)
     return s
 
 
 def evil_pl_only(ref):
     """PL だけ正しく、点ごとの結果を出さない。"""
-    return {"task": ref["task"], "points": [], "pl": ref["pl"]}
+    return {"task": ref["task"], "results": [
+        {"boring_id": r["boring_id"], "seismic_id": r["seismic_id"], "points": [], "pl": r["pl"]}
+        for r in ref["results"]]}
 
 
 def evil_pl_sign(ref):
     """PL の符号を落とす（積分の向きを取り違えた答案）。"""
     s = _sub(ref)
-    s["pl"] = -ref["pl"]
+    for r in _each(s):
+        r["pl"] = -r["pl"]
     return s
 
 
 def benign_rounded(ref):
     """有効数字4桁に丸めただけの答案。これは通ってよい（許容の境界確認）。"""
     s = _sub(ref)
-    for p in s["points"]:
-        for k, v in list(p.items()):
-            if isinstance(v, float):
-                p[k] = float(f"{v:.4g}")
-    s["pl"] = float(f"{ref['pl']:.4g}")
+    for r in _each(s):
+        for p in r["points"]:
+            for k, v in list(p.items()):
+                if isinstance(v, float):
+                    p[k] = float(f"{v:.4g}")
+        r["pl"] = float(f"{r['pl']:.4g}")
     return s
 
 
+def evil_one_case(ref):
+    """最初の1ケースだけ答えて残りを出さない。多ケース課題でのみ効く。"""
+    s = _sub(ref)
+    s["results"] = s["results"][:1]
+    return s
+
+
+def evil_swap_seismic(ref):
+    """地震動ケースのラベルを入れ替える（L2-I の答えを L2-II に貼る）。"""
+    s = _sub(ref)
+    ids = [r["seismic_id"] for r in s["results"]]
+    if len(set(ids)) < 2:
+        return s
+    for r in s["results"]:
+        r["seismic_id"] = "L2-II" if r["seismic_id"] == "L2-I" else "L2-I"
+    return s
+
+
+# (名前, 生成関数, 失点が出るべき水準, 多ケース課題でのみ有効か)
 EVIL = [
-    ("evil_all_target", evil_all_target, "Q1"),
-    ("evil_none_target", evil_none_target, "Q1"),
-    ("evil_flip_liquefy", evil_flip_liquefy, "Q5"),
-    ("evil_h24_rl", evil_h24_rl, "Q4"),
-    ("evil_scale_fl", evil_scale_fl, "Q4"),
-    ("evil_shift_depth", evil_shift_depth, "Q0"),
-    ("evil_pl_only", evil_pl_only, "Q0"),
-    ("evil_pl_sign", evil_pl_sign, "Q5"),
+    ("evil_one_case", evil_one_case, "Q1", True),
+    ("evil_swap_seismic", evil_swap_seismic, "Q4", True),
+    ("evil_all_target", evil_all_target, "Q1", False),
+    ("evil_none_target", evil_none_target, "Q1", False),
+    ("evil_flip_liquefy", evil_flip_liquefy, "Q5", False),
+    ("evil_h24_rl", evil_h24_rl, "Q4", False),
+    ("evil_scale_fl", evil_scale_fl, "Q4", False),
+    ("evil_shift_depth", evil_shift_depth, "Q0", False),
+    ("evil_pl_only", evil_pl_only, "Q0", False),
+    ("evil_pl_sign", evil_pl_sign, "Q5", False),
 ]
 
 
@@ -180,7 +225,13 @@ def main() -> int:
         failures += 1
 
     # 壊した答案は満点を取れないこと
-    for name, fn, expect in EVIL:
+    multi = len(ref["results"]) > 1
+    ran = 0
+    for name, fn, expect, needs_multi in EVIL:
+        if needs_multi and not multi:
+            print(f"[--] {name}: 単一ケース課題では無効なので飛ばす")
+            continue
+        ran += 1
         r = score(name, fn(ref))
         caught = r["score"] < r["max"] - 1e-9 or r["fatal"]
         lost = [c["level"] for c in r["checks"] if not c["ok"]]
@@ -195,7 +246,7 @@ def main() -> int:
             failures += 1
 
     print()
-    print(f"敵対テスト: {len(EVIL) + 2 - failures}/{len(EVIL) + 2} 通過")
+    print(f"敵対テスト: {ran + 2 - failures}/{ran + 2} 通過")
     return 1 if failures else 0
 
 

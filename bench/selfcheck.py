@@ -4,7 +4,7 @@
 手計算側はモジュールの関数を一切呼ばない——同じ関数を呼んで比べても
 検査にならないので、リテラルの四則演算だけで書く。
 
-    python -m bench.selfcheck
+    python -m bench.selfcheck [T001|T002]
 """
 
 from __future__ import annotations
@@ -14,118 +14,98 @@ import math
 import sys
 from pathlib import Path
 
-from .boring import load
-from .liquefaction import Profile, Seismic, evaluate
+from .build_ref import build
 
 ROOT = Path(__file__).resolve().parent.parent
 TOL = 1e-6
 
+KEYS = ["sigma_v", "sigma_v_eff", "n1", "c_fc", "na", "rl", "cw", "r", "rd", "l", "fl"]
 
-def hand_calculation() -> dict[str, float]:
-    """T001 の深度4.30m を手で追う。
 
-    データ（corpus/kunijiban/761324_*.xml より）:
-        N = 10          標準貫入試験 開始深度 4.15m → 区間中央 4.30m
-        Fc = 3.7 %      土質試験 4.15-4.45m
-    与件（tasks/T001/task.json より）:
-        hw = 3.41 m
-        γt = 18.0 (0-1.9m), 19.0 (1.9-5.7m)
-        khgL = 0.80, レベル2地震動 タイプII
+def hand_T001() -> dict:
+    """T001 / boring 761324 / 深度4.30m。
+
+    データ: N=10（開始深度4.15m）、Fc=3.7%（4.15-4.45m）
+    与件:   hw=3.41m、γt=18.0(0-1.9m)/19.0(1.9-5.7m)、khgL=0.80、レベル2タイプII
     """
-    z = 4.15 + 0.15  # 4.30
-
-    # --- 全上載圧 σv ---
+    z = 4.15 + 0.15
     sigma_v = 18.0 * 1.9 + 19.0 * (z - 1.9)
-    #        = 34.2 + 19.0 * 2.40 = 34.2 + 45.6 = 79.8
-
-    # --- 間隙水圧と有効上載圧 σv' ---
-    u = 9.8 * (z - 3.41)  # 9.8 * 0.89 = 8.722
-    sigma_v_eff = sigma_v - u  # 79.8 - 8.722 = 71.078
-
-    # --- N1 = 170N/(σv'+70) ---
-    n1 = 170.0 * 10 / (sigma_v_eff + 70.0)  # 1700 / 141.078
-
-    # --- cFC: Fc = 3.7 < 10 なので 1.0 ---
-    c = 1.0
-
-    # --- Na = cFC(N1+2.47) - 2.47 ---
+    u = 9.8 * (z - 3.41)
+    sigma_v_eff = sigma_v - u
+    n1 = 170.0 * 10 / (sigma_v_eff + 70.0)
+    c = 1.0  # Fc=3.7 < 10
     na = c * (n1 + 2.47) - 2.47
-
-    # --- RL: Na < 14 の枝（平成29年版）---
-    rl = 0.0882 * math.sqrt((0.85 * na + 2.1) / 1.7)
-
-    # --- cW: レベル2タイプII、0.1 < RL <= 0.4 ---
-    cw = 3.3 * rl + 0.67
-
+    rl = 0.0882 * math.sqrt((0.85 * na + 2.1) / 1.7)  # Na < 14
+    cw = 3.3 * rl + 0.67  # レベル2タイプII、0.1 < RL <= 0.4
     r = cw * rl
-    rd = 1.0 - 0.015 * z  # 1.0 - 0.0645 = 0.9355
+    rd = 1.0 - 0.015 * z
     l = rd * 0.80 * sigma_v / sigma_v_eff
-    fl = r / l
+    return {"case": (761324, "L2-II"), "depth": z, "sigma_v": sigma_v,
+            "sigma_v_eff": sigma_v_eff, "n1": n1, "c_fc": c, "na": na, "rl": rl,
+            "cw": cw, "r": r, "rd": rd, "l": l, "fl": r / l}
 
-    return {
-        "depth": z,
-        "sigma_v": sigma_v,
-        "sigma_v_eff": sigma_v_eff,
-        "n1": n1,
-        "c_fc": c,
-        "na": na,
-        "rl": rl,
-        "cw": cw,
-        "r": r,
-        "rd": rd,
-        "l": l,
-        "fl": fl,
-    }
+
+def hand_T002() -> dict:
+    """T002 / boring 761323 / レベル2タイプI / 深度3.30m。
+
+    T001 と別の枝を通す点を選んである:
+      Na >= 14 なので RL は第2の枝（1.6e-6(Na-14)^4.5 の項が効く）
+      レベル2タイプI なので cW = 1.0 固定
+
+    データ: N=13（開始深度3.15m）、Fc=5.9%（3.15-3.45m）
+    与件:   hw=3.01m、γt=18.0(0-1.0m)/18.0(1.0-3.7m)、khgL=0.60
+    """
+    z = 3.15 + 0.15
+    sigma_v = 18.0 * 1.0 + 18.0 * (z - 1.0)
+    u = 9.8 * (z - 3.01)
+    sigma_v_eff = sigma_v - u
+    n1 = 170.0 * 13 / (sigma_v_eff + 70.0)
+    c = 1.0  # Fc=5.9 < 10
+    na = c * (n1 + 2.47) - 2.47
+    rl = 0.0882 * math.sqrt(na / 1.7) + 1.6e-6 * (na - 14.0) ** 4.5  # Na >= 14
+    cw = 1.0  # レベル2タイプI
+    r = cw * rl
+    rd = 1.0 - 0.015 * z
+    l = rd * 0.60 * sigma_v / sigma_v_eff
+    return {"case": (761323, "L2-I"), "depth": z, "sigma_v": sigma_v,
+            "sigma_v_eff": sigma_v_eff, "n1": n1, "c_fc": c, "na": na, "rl": rl,
+            "cw": cw, "r": r, "rd": rd, "l": l, "fl": r / l}
+
+
+HANDS = {"T001": hand_T001, "T002": hand_T002}
 
 
 def main() -> int:
-    task = json.loads((ROOT / "tasks" / "T001" / "task.json").read_text(encoding="utf-8"))
-    g = task["givens"]
-    b = load(
-        ROOT / task["source"]["boring_xml"],
-        ROOT / task["source"]["soiltest_xml"],
-    )
-    profile = Profile(
-        water_table=g["water_table"],
-        unit_weights=[(d, w) for d, w in g["unit_weights"]],
-    )
-    seismic = Seismic(kind=g["seismic_kind"], khg=g["khg"])
-    result = evaluate(b, profile, seismic)
+    task_id = sys.argv[1] if len(sys.argv) > 1 else "T001"
+    ref = build(task_id)
+    hand = HANDS[task_id]()
+    bid, sid = hand["case"]
 
-    hand = hand_calculation()
-    got = next((p for p in result.points if abs(p.depth - hand["depth"]) < 1e-9), None)
+    case = next((r for r in ref["results"]
+                 if r["boring_id"] == bid and r["seismic_id"] == sid), None)
+    if case is None:
+        print(f"NG: ケース {bid}/{sid} が参照解に無い")
+        return 1
+    got = next((p for p in case["points"] if abs(p["depth"] - hand["depth"]) < 1e-9), None)
     if got is None:
-        print(f"NG: 深度 {hand['depth']}m の点がモジュール側に無い")
+        print(f"NG: 深度 {hand['depth']}m の点が無い")
         return 1
 
-    print(f"=== T001 / boring {task['boring_id']} / 深度 {hand['depth']:.2f}m ===")
+    print(f"=== {task_id} / boring {bid} / {sid} / 深度 {hand['depth']:.2f}m ===")
     print(f"{'量':<10}{'手計算':>16}{'モジュール':>16}   {'差':>12}")
     print("-" * 58)
     ok = True
-    for key in ("sigma_v", "sigma_v_eff", "n1", "c_fc", "na", "rl", "cw", "r", "rd", "l", "fl"):
-        h = hand[key]
-        m = getattr(got, key)
+    for key in KEYS:
+        h, m = hand[key], got[key]
         diff = abs(h - m)
-        flag = "" if diff <= TOL else "  <-- NG"
         if diff > TOL:
             ok = False
-        print(f"{key:<10}{h:>16.9f}{m:>16.9f}   {diff:>12.2e}{flag}")
+        print(f"{key:<10}{h:>16.9f}{m:>16.9f}   {diff:>12.2e}" + ("" if diff <= TOL else "  <-- NG"))
 
     print()
-    print(f"判定: FL = {got.fl:.4f} → {'液状化する' if got.fl < 1.0 else '液状化しない'}")
-    print(f"PL   = {result.pl:.3f}")
-    print()
-    print("--- 全点 ---")
-    for p in result.points:
-        if p.is_target:
-            print(
-                f"  {p.depth:>5.2f}m  N={p.n_value:>3}  Fc={p.fc:>5.1f}%  "
-                f"Na={p.na:>6.2f}  RL={p.rl:.4f}  R={p.r:.4f}  L={p.l:.4f}  "
-                f"FL={p.fl:.3f}  {'液状化' if p.fl < 1.0 else '－'}"
-            )
-        else:
-            print(f"  {p.depth:>5.2f}m  N={p.n_value:>3}  対象外: {p.reason}")
-
+    print(f"判定: FL = {got['fl']:.4f} → {'液状化する' if got['fl'] < 1.0 else '液状化しない'}")
+    s = ref["summary"]
+    print(f"参照解全体: {s['n_case']}ケース / SPT {s['n_spt']}点 / 対象 {s['n_target']}点 / 液状化 {s['n_liquefy']}点")
     print()
     print("較正:", "OK（手計算と一致）" if ok else "NG（不一致あり）")
     return 0 if ok else 1

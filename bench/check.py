@@ -195,6 +195,55 @@ def grade(ref: dict, sub: dict) -> dict:
     }
 
 
+def normalize(doc: dict) -> dict:
+    """単孔形も多孔形も {(boring_id, seismic_id): {points, pl}} に畳む。"""
+    if "results" in doc:
+        return {
+            (r.get("boring_id"), r.get("seismic_id")): {"points": r.get("points", []), "pl": r.get("pl")}
+            for r in doc["results"]
+        }
+    return {(doc.get("boring_id"), doc.get("seismic_id")): {"points": doc.get("points", []), "pl": doc.get("pl")}}
+
+
+def grade_doc(ref_doc: dict, sub_doc: dict) -> dict:
+    """ケースごとに採点して合算する。ケースが欠けていればそのケースは0点。"""
+    ref_cases = normalize(ref_doc)
+    sub_cases = normalize(sub_doc)
+
+    def pick(key):
+        if key in sub_cases:
+            return sub_cases[key]
+        # seismic_id が付いていない答案は boring_id だけで拾う（ケースが1つのときのみ）
+        loose = [v for k, v in sub_cases.items() if k[0] == key[0]]
+        return loose[0] if len(loose) == 1 else {"points": [], "pl": None}
+
+    per: list[dict] = []
+    for key, ref_case in ref_cases.items():
+        r = grade(ref_case, pick(key))
+        r["case"] = f"{key[0]}/{key[1]}"
+        per.append(r)
+
+    merged: dict[str, dict] = {}
+    for r in per:
+        for c in r["checks"]:
+            k = (c["level"], c["name"])
+            m = merged.setdefault(k, {"level": c["level"], "name": c["name"], "points": 0.0,
+                                      "max": 0.0, "ok": True, "detail": []})
+            m["points"] += c["points"]; m["max"] += c["max"]
+            m["ok"] = m["ok"] and c["ok"]
+            if not c["ok"]:
+                m["detail"].append(f"{r['case']}: {c['detail']}")
+    checks = [{**v, "detail": " / ".join(v["detail"]) if v["detail"] else "OK"} for v in merged.values()]
+    fatal = "; ".join(f"{r['case']}: {r['fatal']}" for r in per if r["fatal"]) or None
+    total_max = sum(c["max"] for c in checks)
+    score = sum(c["points"] for c in checks)
+    # 満点は常に100点に正規化する（ケース数で割る）
+    if total_max:
+        score = score * 100.0 / total_max
+    return {"file": sub_doc.get("_file", "?"), "score": score, "max": 100.0,
+            "fatal": fatal, "checks": checks, "cases": per}
+
+
 def main() -> int:
     task_path, ref_path, *subs = sys.argv[1:]
     _ = json.loads(Path(task_path).read_text(encoding="utf-8"))
@@ -205,12 +254,12 @@ def main() -> int:
             sub = json.loads(Path(s).read_text(encoding="utf-8"))
         except (json.JSONDecodeError, UnicodeDecodeError) as e:
             out.append(
-                {"file": s, "score": 0.0, "max": sum(POINTS.values()),
+                {"file": s, "score": 0.0, "max": 100.0,
                  "fatal": f"JSONとして読めない: {e}", "checks": []}
             )
             continue
         sub["_file"] = s
-        out.append(grade(ref, sub))
+        out.append(grade_doc(ref, sub))
     print(json.dumps(out, ensure_ascii=False))
     return 0
 
