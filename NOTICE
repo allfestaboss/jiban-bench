@@ -1,0 +1,76 @@
+NOTICE — データと一次資料の取り扱い / Note on data and source documents
+=======================================================================
+
+`LICENSE` の MIT は、本リポジトリの**コードと文章**に適用されます。
+The MIT License in `LICENSE` covers the code and prose in this repository.
+
+以下はそれぞれ別の条件に従います。
+
+
+1. 同梱しているデータ / Bundled data
+-------------------------------------
+
+  corpus/kunijiban/*.xml   ボーリング交換用データと土質試験結果（37ファイル）
+
+  出典 : 国土地盤情報検索サイト「KuniJiban」
+         国土交通省・国立研究開発法人土木研究所・国立研究開発法人港湾空港技術研究所
+         https://www.kunijiban.pwri.go.jp/
+
+  条件 : 利用規約 https://www.kunijiban.pwri.go.jp/jp/terms.html
+         - 第3条  「非独占的に閲覧、複製、頒布、貸与及び販売することを許諾」
+         - 第4条2項 第三者に提供する場合は出典の表示が必須
+         - 第4条3項 このデータに著作権を設定してはならない
+
+  したがって**再配布は許諾されており**、本リポジトリに同梱しています。
+  再利用する場合も出典表示を残してください。第4条3項により、
+  このデータ部分に MIT を含むいかなる著作権主張も及びません。
+
+  Redistribution is explicitly permitted by the terms above, including for
+  commercial use. Attribution to KuniJiban is required. No copyright may be
+  asserted over this data — the MIT License does NOT extend to it.
+
+
+2. 同梱していない一次資料 / Source document NOT bundled
+-------------------------------------------------------
+
+  docs/pwri4352.pdf （.gitignore で除外）
+
+  土木研究所資料 第4352号
+  「細粒分を含む砂の液状化強度の評価法に関する再検討」
+  https://www.pwri.go.jp/team/smd/pdf/report4352.pdf
+
+  平成29年版 道路橋示方書の液状化強度評価式の改訂根拠となった資料です。
+  **第三者による再配布の可否を確認できなかったため、PDF は同梱していません。**
+  上記 URL から自由に取得できます。
+
+  参照解の実装に必要な式(3.6)(3.7)(3.8) は `docs/SOURCES.md` に
+  式番号つきで転記してあるため、PDF が無くても再現できます。
+  数式それ自体は著作物ではなく、出典を明示した引用です。
+
+  The PDF is not bundled because redistribution permission could not be
+  confirmed. It is freely downloadable from the URL above. The equations
+  needed to reproduce the reference solutions are transcribed with equation
+  numbers in `docs/SOURCES.md`.
+
+
+3. 参照した基準・文献 / Standards and literature referenced
+------------------------------------------------------------
+
+  日本道路協会『道路橋示方書・同解説 V 耐震設計編』2017年11月（平成29年版）
+    ── 本ベンチの手順はこれに従う。書籍であり同梱しない
+
+  日本道路協会『道路橋示方書・同解説 V 耐震設計編』2012年3月（平成24年版）
+    ── 改訂前の式。参照解が静かに壊れる場所の確認に使用
+
+  岩崎敏男・龍岡文夫・常田賢一・安田進「地震時地盤液状化の程度の予測について」
+    土と基礎 Vol.28 No.4, pp.23-29, 1980  ── PL 法の原典
+
+  全地連 技術フォーラム2018 高松, 濱田康太（日本物理探鑛）
+    「FL法及びPL法を用いた液状化の危険度予測」
+    https://www.zenchiren.or.jp/e-Forum/2018/PDF/2018_120.pdf
+
+  ファイル形式: 地質・土質調査成果電子納品要領
+                ボーリング交換用データ（BED*.DTD / JIS A 0205）
+
+完全な出典は `docs/SOURCES.md` にあります。
+Full provenance is documented in `docs/SOURCES.md`.

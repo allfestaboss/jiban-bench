@@ -1,0 +1,40 @@
+{
+  "title": "jiban-bench: AIは地盤の液状化判定をどこまでできるか",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "language": "jpn",
+  "creators": [
+    {
+      "name": "Ohkubo, Boss",
+      "affiliation": "Allfesta Corp.",
+      "orcid": "0009-0007-8300-0039"
+    }
+  ],
+  "description": "<p>A benchmark measuring how far large language models can perform geotechnical liquefaction assessment (FL and PL) under the Japan Road Association <em>Specifications for Highway Bridges, Part V</em> (2017 revision).</p><p><strong>Design principle: nothing in the ground truth is self-authored.</strong> The input is real borehole and soil-test data from MLIT-commissioned surveys obtained via KuniJiban; the procedure is the published national standard; the reference solutions are produced by running one mechanically through the other. Quantities that cannot be derived from the data (unit weight, groundwater level, seismic coefficient) are separated out as task-supplied givens rather than being decided by the reference implementation.</p><p><strong>The grader is validated before any score is reported.</strong> Adversarial submissions are generated from the reference solution and the grader must reject them. The decisive case is a submission solved with the superseded 2012 formulas: numerically plausible, same order of magnitude, and it passes a lax grader unnoticed.</p><p><strong>Principal finding: scores saturate, cost does not.</strong> Four arms are compared — A (no reference material), B (material only), C (material plus code execution), D (C plus an independent validator). Across two tasks B = C = D = 100, yet arm B consumed about 2.6x the tokens of arm C for the same score. What code execution buys is not accuracy but unit cost. Arm A's losses are concentrated in recall, not judgement: it retrieved the superseded 2012 formula.</p><p>国交省直轄事業の実測ボーリングデータから、道路橋示方書 V（平成29年版）に従って液状化判定（FL・PL）を行う能力を機械採点で測る。入力・手順・参照解のいずれも外部の権威に持たせ、自作した正解を含まない。</p><p><strong>Note on data:</strong> Borehole data from KuniJiban is bundled and redistributable under its terms (attribution required; no copyright may be asserted over it). The PWRI source PDF is <em>not</em> bundled because redistribution permission could not be confirmed; see <code>NOTICE</code> and <code>docs/SOURCES.md</code>.</p><p>Part of the AI Practical Reach Index, a series applying one common yardstick across Japanese professional domains.</p>",
+  "keywords": [
+    "LLM benchmark",
+    "liquefaction assessment",
+    "geotechnical engineering",
+    "standard penetration test",
+    "borehole data",
+    "evaluation methodology",
+    "adversarial grader validation",
+    "cost-aware evaluation",
+    "Japan Road Association",
+    "液状化判定",
+    "道路橋示方書"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://www.kunijiban.pwri.go.jp/",
+      "relation": "isDerivedFrom",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://www.pwri.go.jp/team/smd/pdf/report4352.pdf",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}

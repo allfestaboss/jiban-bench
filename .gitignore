@@ -1,3 +1,11 @@
 .venv/
 __pycache__/
 *.pyc
+.DS_Store
+
+# 一次資料の PDF は同梱しない。
+# 土木研究所（PWRI）の刊行物で、第三者による再配布の可否を確認できなかったため。
+# 取得元は docs/SOURCES.md に記載してあり、式(3.6)(3.7)(3.8) も同ファイルに転記済みなので、
+# PDF が無くても参照解の再現に支障はない。
+#   https://www.pwri.go.jp/team/smd/pdf/report4352.pdf
+docs/*.pdf

@@ -1,0 +1,97 @@
+cff-version: 1.2.0
+message: "本ベンチマークを利用した場合は、以下を引用してください。 / If you use this benchmark, please cite it as below."
+type: software
+
+title: "jiban-bench: AIは地盤の液状化判定をどこまでできるか"
+
+abstract: >-
+  A benchmark measuring how far large language models can perform geotechnical
+  liquefaction assessment (FL and PL) under the Japan Road Association
+  Specifications for Highway Bridges, Part V (2017 revision).
+
+  Its design principle is that nothing in the ground truth is self-authored.
+  The input is real borehole and soil-test data from MLIT-commissioned surveys
+  obtained via KuniJiban; the procedure is the published national standard; and
+  the reference solutions are produced by running one mechanically through the
+  other. Quantities that cannot be derived from the data (unit weight,
+  groundwater level, seismic coefficient) are separated out as task-supplied
+  givens rather than being decided by the reference implementation. The grader
+  itself is validated by adversarial submissions before any score is reported —
+  most importantly, a submission solved with the superseded 2012 formulas, which
+  is numerically plausible and passes a lax grader.
+
+  Four arms are compared: A (no reference material), B (material only),
+  C (material plus code execution), D (C plus an independent validator).
+  The principal finding is that scores saturate while cost does not: across two
+  tasks B = C = D = 100, yet arm B consumed about 2.6x the tokens of arm C for
+  the same score. What code execution buys is not accuracy but unit cost.
+
+  国交省直轄事業の実測ボーリングデータから、道路橋示方書 V（平成29年版）に従って
+  液状化判定（FL・PL）を行う能力を機械採点で測るベンチマーク。入力・手順・参照解の
+  いずれも外部の権威に持たせ、自作した正解を含まない。採点器は点数を出す前に
+  敵対テストで検証する（とくに平成24年版の式で解いた答案を落とせるか）。
+
+authors:
+  - family-names: "Ohkubo"
+    given-names: "Boss"
+    affiliation: "Allfesta Corp."
+    orcid: "https://orcid.org/0009-0007-8300-0039"
+
+version: "1.0.0"
+date-released: "2026-08-08"
+license: MIT
+url: "https://github.com/allfestaboss/jiban-bench"
+repository-code: "https://github.com/allfestaboss/jiban-bench"
+
+keywords:
+  - LLM benchmark
+  - liquefaction assessment
+  - geotechnical engineering
+  - Japan Road Association
+  - standard penetration test
+  - borehole data
+  - evaluation methodology
+  - adversarial grader validation
+  - cost-aware evaluation
+  - 液状化判定
+  - 道路橋示方書
+
+references:
+  - type: report
+    title: "細粒分を含む砂の液状化強度の評価法に関する再検討"
+    authors:
+      - name: "土木研究所"
+    year: 2016
+    number: "土木研究所資料 第4352号"
+    url: "https://www.pwri.go.jp/team/smd/pdf/report4352.pdf"
+    notes: "平成29年版 道路橋示方書の改訂根拠。式(3.6)(3.7)(3.8) の出典。再配布可否が未確認のため PDF は同梱していない。"
+  - type: book
+    title: "道路橋示方書・同解説 V 耐震設計編"
+    authors:
+      - name: "日本道路協会"
+    year: 2017
+    notes: "本ベンチの判定手順。平成29年11月版。"
+  - type: article
+    title: "地震時地盤液状化の程度の予測について"
+    authors:
+      - family-names: "岩崎"
+        given-names: "敏男"
+      - family-names: "龍岡"
+        given-names: "文夫"
+      - family-names: "常田"
+        given-names: "賢一"
+      - family-names: "安田"
+        given-names: "進"
+    year: 1980
+    journal: "土と基礎"
+    volume: 28
+    issue: 4
+    start: 23
+    end: 29
+    notes: "PL 法の原典。"
+  - type: database
+    title: "国土地盤情報検索サイト KuniJiban"
+    authors:
+      - name: "国土交通省・土木研究所・港湾空港技術研究所"
+    url: "https://www.kunijiban.pwri.go.jp/"
+    notes: "ボーリング柱状図および土質試験結果の出典。利用規約第4条2項により出典表示。"
