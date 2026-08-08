@@ -1,5 +1,8 @@
 # jiban-bench — AIは地盤の液状化判定をどこまでできるか
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21847239.svg)](https://doi.org/10.5281/zenodo.21847239)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 国交省直轄事業の実測ボーリングデータから、道路橋示方書に従って**液状化判定（FL・PL）**を
 行う能力を、機械採点で測るベンチマーク。
 cad-bench（建築2D図面）／ sekisan-bench（積算）／ doboku-bench（土木CAD）／
@@ -434,4 +437,5 @@ LLM を専門業務のベンチマークに載せる試みは各分野で進ん�
 ```
 Ohkubo, B. (Allfesta Corp.) (2026). jiban-bench: AIは地盤の液状化判定を
 どこまでできるか. https://orcid.org/0009-0007-8300-0039
+Zenodo. https://doi.org/10.5281/zenodo.21847239
 ```

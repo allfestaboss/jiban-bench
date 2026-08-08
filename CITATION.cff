@@ -40,6 +40,17 @@ authors:
 version: "1.0.0"
 date-released: "2026-08-08"
 license: MIT
+
+# この版（v1.0.0）を指す DOI
+doi: "10.5281/zenodo.21847240"
+
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.21847239"
+    description: "Concept DOI — 常に最新版に解決する。版を問わず引用する場合はこちら。"
+  - type: doi
+    value: "10.5281/zenodo.21847240"
+    description: "Version DOI — v1.0.0 を指す。再現性を担保する場合はこちら。"
 url: "https://github.com/allfestaboss/jiban-bench"
 repository-code: "https://github.com/allfestaboss/jiban-bench"
 
