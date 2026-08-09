@@ -1,0 +1,48 @@
+{
+  "_env": {
+    "model": "claude-opus-5",
+    "sampling": "default (unspecified)",
+    "harness": "Agent subagent, model inherited from parent session; no per-arm override",
+    "run_date": "2026-08-10",
+    "source": "recorded",
+    "subagents": "prohibited (explicit in prompt)",
+    "isolation": "各 run 専用ディレクトリ。共有スクラッチパッドの外。参照解の混入0を事前検証",
+    "note": "トークン数・ツール呼出数・所要時間は Agent の完了通知に含まれる usage から取得した。"
+  },
+  "_meta": {
+    "round": 3,
+    "task": "T002",
+    "n": 3,
+    "note": "コストの run 間分散を測るための n=3。armB/armC のみ。armA/armD は走らせていない（比較を汚さないため）。"
+  },
+  "armB_run1": {
+    "tokens": 230707,
+    "duration_ms": 878114,
+    "tool_uses": 15
+  },
+  "armB_run2": {
+    "tokens": 225229,
+    "duration_ms": 872426,
+    "tool_uses": 15
+  },
+  "armB_run3": {
+    "tokens": 243547,
+    "duration_ms": 1040557,
+    "tool_uses": 17
+  },
+  "armC_run1": {
+    "tokens": 115948,
+    "duration_ms": 614902,
+    "tool_uses": 27
+  },
+  "armC_run2": {
+    "tokens": 104220,
+    "duration_ms": 576075,
+    "tool_uses": 22
+  },
+  "armC_run3": {
+    "tokens": 111282,
+    "duration_ms": 616196,
+    "tool_uses": 29
+  }
+}

@@ -1,0 +1,2050 @@
+{
+ "task": "T002",
+ "notes": "γw=9.8 kN/m3。σv は与件の γt を層厚に乗じて累加。σv'=σv-γw(x-zw)。N は標準貫入試験_合計打撃回数。FL>=1 の点は液状化しないものとし PL 寄与 0。",
+ "results": [
+  {
+   "boring_id": 761323,
+   "seismic_id": "L2-I",
+   "khg": 0.6,
+   "points": [
+    {
+     "depth": 1.5,
+     "n_value": 10,
+     "is_target": false,
+     "reason": "地下水位3.01mより浅く不飽和のため条件1不成立"
+    },
+    {
+     "depth": 2.3,
+     "n_value": 10,
+     "is_target": false,
+     "reason": "地下水位3.01mより浅く不飽和のため条件1不成立"
+    },
+    {
+     "depth": 3.3,
+     "n_value": 13,
+     "is_target": true,
+     "fc": 5.9,
+     "sigma_v": 59.4,
+     "sigma_v_eff": 56.558,
+     "n1": 17.4624,
+     "c_fc": 1.0,
+     "na": 17.4624,
+     "rl": 0.28311,
+     "cw": 1.0,
+     "r": 0.28311,
+     "rd": 0.9505,
+     "l": 0.59896,
+     "fl": 0.47267,
+     "liquefies": true
+    },
+    {
+     "depth": 4.3,
+     "n_value": 10,
+     "is_target": true,
+     "fc": 8.3,
+     "sigma_v": 76.8,
+     "sigma_v_eff": 64.158,
+     "n1": 12.6716,
+     "c_fc": 1.0,
+     "na": 12.6716,
+     "rl": 0.24269,
+     "cw": 1.0,
+     "r": 0.24269,
+     "rd": 0.9355,
+     "l": 0.6719,
+     "fl": 0.3612,
+     "liquefies": true
+    },
+    {
+     "depth": 5.3,
+     "n_value": 9,
+     "is_target": true,
+     "fc": 12.2,
+     "sigma_v": 93.8,
+     "sigma_v_eff": 71.358,
+     "n1": 10.8236,
+     "c_fc": 1.07333,
+     "na": 11.7984,
+     "rl": 0.23559,
+     "cw": 1.0,
+     "r": 0.23559,
+     "rd": 0.9205,
+     "l": 0.726,
+     "fl": 0.3245,
+     "liquefies": true
+    },
+    {
+     "depth": 6.3,
+     "n_value": 16,
+     "is_target": true,
+     "fc": 8.6,
+     "sigma_v": 112.3,
+     "sigma_v_eff": 80.058,
+     "n1": 18.1263,
+     "c_fc": 1.0,
+     "na": 18.1263,
+     "rl": 0.28895,
+     "cw": 1.0,
+     "r": 0.28895,
+     "rd": 0.9055,
+     "l": 0.7621,
+     "fl": 0.37914,
+     "liquefies": true
+    },
+    {
+     "depth": 7.3,
+     "n_value": 22,
+     "is_target": true,
+     "fc": 2.5,
+     "sigma_v": 132.3,
+     "sigma_v_eff": 90.258,
+     "n1": 23.3374,
+     "c_fc": 1.0,
+     "na": 23.3374,
+     "rl": 0.36396,
+     "cw": 1.0,
+     "r": 0.36396,
+     "rd": 0.8905,
+     "l": 0.78318,
+     "fl": 0.46472,
+     "liquefies": true
+    },
+    {
+     "depth": 8.3,
+     "n_value": 10,
+     "is_target": true,
+     "fc": 0.9,
+     "sigma_v": 152.3,
+     "sigma_v_eff": 100.458,
+     "n1": 9.97313,
+     "c_fc": 1.0,
+     "na": 9.97313,
+     "rl": 0.22,
+     "cw": 1.0,
+     "r": 0.22,
+     "rd": 0.8755,
+     "l": 0.79638,
+     "fl": 0.27625,
+     "liquefies": true
+    },
+    {
+     "depth": 9.3,
+     "n_value": 19,
+     "is_target": false,
+     "reason": "FC=59.9%>35%のため条件2不成立（Ipデータなしで救済不可）"
+    },
+    {
+     "depth": 10.3,
+     "n_value": 14,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外"
+    },
+    {
+     "depth": 11.3,
+     "n_value": 21,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外"
+    },
+    {
+     "depth": 12.3,
+     "n_value": 35,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外"
+    },
+    {
+     "depth": 13.3,
+     "n_value": 60,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外（打撃60回/210mm）"
+    },
+    {
+     "depth": 14.3,
+     "n_value": 60,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外（打撃60回/230mm）"
+    },
+    {
+     "depth": 15.3,
+     "n_value": 31,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外"
+    },
+    {
+     "depth": 16.3,
+     "n_value": 21,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外"
+    },
+    {
+     "depth": 17.3,
+     "n_value": 21,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外"
+    },
+    {
+     "depth": 18.3,
+     "n_value": 20,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外"
+    },
+    {
+     "depth": 19.15,
+     "n_value": 60,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外（打撃60回/60mm）"
+    },
+    {
+     "depth": 20.15,
+     "n_value": 60,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立、かつFC不明"
+    },
+    {
+     "depth": 21.15,
+     "n_value": 60,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立、かつFC不明"
+    },
+    {
+     "depth": 22.15,
+     "n_value": 60,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立、かつFC不明"
+    },
+    {
+     "depth": 23.15,
+     "n_value": 60,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立、かつFC不明"
+    },
+    {
+     "depth": 24.15,
+     "n_value": 60,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立、かつFC不明"
+    },
+    {
+     "depth": 25.15,
+     "n_value": 60,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立、かつFC不明"
+    }
+   ],
+   "pl": 26.2686
+  },
+  {
+   "boring_id": 761323,
+   "seismic_id": "L2-II",
+   "khg": 0.8,
+   "points": [
+    {
+     "depth": 1.5,
+     "n_value": 10,
+     "is_target": false,
+     "reason": "地下水位3.01mより浅く不飽和のため条件1不成立"
+    },
+    {
+     "depth": 2.3,
+     "n_value": 10,
+     "is_target": false,
+     "reason": "地下水位3.01mより浅く不飽和のため条件1不成立"
+    },
+    {
+     "depth": 3.3,
+     "n_value": 13,
+     "is_target": true,
+     "fc": 5.9,
+     "sigma_v": 59.4,
+     "sigma_v_eff": 56.558,
+     "n1": 17.4624,
+     "c_fc": 1.0,
+     "na": 17.4624,
+     "rl": 0.28311,
+     "cw": 1.60426,
+     "r": 0.45418,
+     "rd": 0.9505,
+     "l": 0.79861,
+     "fl": 0.56871,
+     "liquefies": true
+    },
+    {
+     "depth": 4.3,
+     "n_value": 10,
+     "is_target": true,
+     "fc": 8.3,
+     "sigma_v": 76.8,
+     "sigma_v_eff": 64.158,
+     "n1": 12.6716,
+     "c_fc": 1.0,
+     "na": 12.6716,
+     "rl": 0.24269,
+     "cw": 1.47087,
+     "r": 0.35696,
+     "rd": 0.9355,
+     "l": 0.89587,
+     "fl": 0.39845,
+     "liquefies": true
+    },
+    {
+     "depth": 5.3,
+     "n_value": 9,
+     "is_target": true,
+     "fc": 12.2,
+     "sigma_v": 93.8,
+     "sigma_v_eff": 71.358,
+     "n1": 10.8236,
+     "c_fc": 1.07333,
+     "na": 11.7984,
+     "rl": 0.23559,
+     "cw": 1.44744,
+     "r": 0.341,
+     "rd": 0.9205,
+     "l": 0.968,
+     "fl": 0.35227,
+     "liquefies": true
+    },
+    {
+     "depth": 6.3,
+     "n_value": 16,
+     "is_target": true,
+     "fc": 8.6,
+     "sigma_v": 112.3,
+     "sigma_v_eff": 80.058,
+     "n1": 18.1263,
+     "c_fc": 1.0,
+     "na": 18.1263,
+     "rl": 0.28895,
+     "cw": 1.62352,
+     "r": 0.46911,
+     "rd": 0.9055,
+     "l": 1.01614,
+     "fl": 0.46166,
+     "liquefies": true
+    },
+    {
+     "depth": 7.3,
+     "n_value": 22,
+     "is_target": true,
+     "fc": 2.5,
+     "sigma_v": 132.3,
+     "sigma_v_eff": 90.258,
+     "n1": 23.3374,
+     "c_fc": 1.0,
+     "na": 23.3374,
+     "rl": 0.36396,
+     "cw": 1.87105,
+     "r": 0.68098,
+     "rd": 0.8905,
+     "l": 1.04423,
+     "fl": 0.65213,
+     "liquefies": true
+    },
+    {
+     "depth": 8.3,
+     "n_value": 10,
+     "is_target": true,
+     "fc": 0.9,
+     "sigma_v": 152.3,
+     "sigma_v_eff": 100.458,
+     "n1": 9.97313,
+     "c_fc": 1.0,
+     "na": 9.97313,
+     "rl": 0.22,
+     "cw": 1.39601,
+     "r": 0.30713,
+     "rd": 0.8755,
+     "l": 1.06185,
+     "fl": 0.28924,
+     "liquefies": true
+    },
+    {
+     "depth": 9.3,
+     "n_value": 19,
+     "is_target": false,
+     "reason": "FC=59.9%>35%のため条件2不成立（Ipデータなしで救済不可）"
+    },
+    {
+     "depth": 10.3,
+     "n_value": 14,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外"
+    },
+    {
+     "depth": 11.3,
+     "n_value": 21,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外"
+    },
+    {
+     "depth": 12.3,
+     "n_value": 35,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外"
+    },
+    {
+     "depth": 13.3,
+     "n_value": 60,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外（打撃60回/210mm）"
+    },
+    {
+     "depth": 14.3,
+     "n_value": 60,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外（打撃60回/230mm）"
+    },
+    {
+     "depth": 15.3,
+     "n_value": 31,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外"
+    },
+    {
+     "depth": 16.3,
+     "n_value": 21,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外"
+    },
+    {
+     "depth": 17.3,
+     "n_value": 21,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外"
+    },
+    {
+     "depth": 18.3,
+     "n_value": 20,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外"
+    },
+    {
+     "depth": 19.15,
+     "n_value": 60,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外（打撃60回/60mm）"
+    },
+    {
+     "depth": 20.15,
+     "n_value": 60,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立、かつFC不明"
+    },
+    {
+     "depth": 21.15,
+     "n_value": 60,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立、かつFC不明"
+    },
+    {
+     "depth": 22.15,
+     "n_value": 60,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立、かつFC不明"
+    },
+    {
+     "depth": 23.15,
+     "n_value": 60,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立、かつFC不明"
+    },
+    {
+     "depth": 24.15,
+     "n_value": 60,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立、かつFC不明"
+    },
+    {
+     "depth": 25.15,
+     "n_value": 60,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立、かつFC不明"
+    }
+   ],
+   "pl": 23.1387
+  },
+  {
+   "boring_id": 780312,
+   "seismic_id": "L2-I",
+   "khg": 0.6,
+   "points": [
+    {
+     "depth": 1.93,
+     "n_value": 3,
+     "is_target": false,
+     "reason": "地下水位5.80mより浅く不飽和のため条件1不成立（FC=47.3%>35%でもある）"
+    },
+    {
+     "depth": 2.93,
+     "n_value": 4,
+     "is_target": false,
+     "reason": "地下水位5.80mより浅く不飽和のため条件1不成立、かつFC試料なし"
+    },
+    {
+     "depth": 3.93,
+     "n_value": 3,
+     "is_target": false,
+     "reason": "地下水位5.80mより浅く不飽和のため条件1不成立（FC=44.3%>35%でもある）"
+    },
+    {
+     "depth": 4.93,
+     "n_value": 1,
+     "is_target": false,
+     "reason": "地下水位5.80mより浅く不飽和のため条件1不成立（FC=60.6%>35%でもある）"
+    },
+    {
+     "depth": 5.93,
+     "n_value": 18,
+     "is_target": true,
+     "fc": 26.6,
+     "sigma_v": 105.8,
+     "sigma_v_eff": 104.526,
+     "n1": 17.5332,
+     "c_fc": 1.55333,
+     "na": 28.6016,
+     "rl": 0.6397,
+     "cw": 1.0,
+     "r": 0.6397,
+     "rd": 0.91105,
+     "l": 0.55329,
+     "fl": 1.15617,
+     "liquefies": false
+    },
+    {
+     "depth": 6.93,
+     "n_value": 14,
+     "is_target": true,
+     "fc": 9.3,
+     "sigma_v": 125.8,
+     "sigma_v_eff": 114.726,
+     "n1": 12.8839,
+     "c_fc": 1.0,
+     "na": 12.8839,
+     "rl": 0.24438,
+     "cw": 1.0,
+     "r": 0.24438,
+     "rd": 0.89605,
+     "l": 0.58953,
+     "fl": 0.41454,
+     "liquefies": true
+    },
+    {
+     "depth": 7.93,
+     "n_value": 12,
+     "is_target": true,
+     "fc": 5.5,
+     "sigma_v": 145.8,
+     "sigma_v_eff": 124.926,
+     "n1": 10.4655,
+     "c_fc": 1.0,
+     "na": 10.4655,
+     "rl": 0.22431,
+     "cw": 1.0,
+     "r": 0.22431,
+     "rd": 0.88105,
+     "l": 0.61696,
+     "fl": 0.36358,
+     "liquefies": true
+    },
+    {
+     "depth": 8.93,
+     "n_value": 5,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外"
+    },
+    {
+     "depth": 9.93,
+     "n_value": 5,
+     "is_target": true,
+     "fc": 34.7,
+     "sigma_v": 182.11,
+     "sigma_v_eff": 141.636,
+     "n1": 4.01633,
+     "c_fc": 1.82333,
+     "na": 9.35674,
+     "rl": 0.21449,
+     "cw": 1.0,
+     "r": 0.21449,
+     "rd": 0.85105,
+     "l": 0.65655,
+     "fl": 0.32669,
+     "liquefies": true
+    },
+    {
+     "depth": 10.93,
+     "n_value": 4,
+     "is_target": true,
+     "fc": 22.6,
+     "sigma_v": 199.11,
+     "sigma_v_eff": 148.836,
+     "n1": 3.10735,
+     "c_fc": 1.42,
+     "na": 5.44984,
+     "rl": 0.17552,
+     "cw": 1.0,
+     "r": 0.17552,
+     "rd": 0.83605,
+     "l": 0.67107,
+     "fl": 0.26155,
+     "liquefies": true
+    }
+   ],
+   "pl": 11.7562
+  },
+  {
+   "boring_id": 780312,
+   "seismic_id": "L2-II",
+   "khg": 0.8,
+   "points": [
+    {
+     "depth": 1.93,
+     "n_value": 3,
+     "is_target": false,
+     "reason": "地下水位5.80mより浅く不飽和のため条件1不成立（FC=47.3%>35%でもある）"
+    },
+    {
+     "depth": 2.93,
+     "n_value": 4,
+     "is_target": false,
+     "reason": "地下水位5.80mより浅く不飽和のため条件1不成立、かつFC試料なし"
+    },
+    {
+     "depth": 3.93,
+     "n_value": 3,
+     "is_target": false,
+     "reason": "地下水位5.80mより浅く不飽和のため条件1不成立（FC=44.3%>35%でもある）"
+    },
+    {
+     "depth": 4.93,
+     "n_value": 1,
+     "is_target": false,
+     "reason": "地下水位5.80mより浅く不飽和のため条件1不成立（FC=60.6%>35%でもある）"
+    },
+    {
+     "depth": 5.93,
+     "n_value": 18,
+     "is_target": true,
+     "fc": 26.6,
+     "sigma_v": 105.8,
+     "sigma_v_eff": 104.526,
+     "n1": 17.5332,
+     "c_fc": 1.55333,
+     "na": 28.6016,
+     "rl": 0.6397,
+     "cw": 2.0,
+     "r": 1.2794,
+     "rd": 0.91105,
+     "l": 0.73772,
+     "fl": 1.73426,
+     "liquefies": false
+    },
+    {
+     "depth": 6.93,
+     "n_value": 14,
+     "is_target": true,
+     "fc": 9.3,
+     "sigma_v": 125.8,
+     "sigma_v_eff": 114.726,
+     "n1": 12.8839,
+     "c_fc": 1.0,
+     "na": 12.8839,
+     "rl": 0.24438,
+     "cw": 1.47647,
+     "r": 0.36082,
+     "rd": 0.89605,
+     "l": 0.78603,
+     "fl": 0.45904,
+     "liquefies": true
+    },
+    {
+     "depth": 7.93,
+     "n_value": 12,
+     "is_target": true,
+     "fc": 5.5,
+     "sigma_v": 145.8,
+     "sigma_v_eff": 124.926,
+     "n1": 10.4655,
+     "c_fc": 1.0,
+     "na": 10.4655,
+     "rl": 0.22431,
+     "cw": 1.41023,
+     "r": 0.31633,
+     "rd": 0.88105,
+     "l": 0.82261,
+     "fl": 0.38455,
+     "liquefies": true
+    },
+    {
+     "depth": 8.93,
+     "n_value": 5,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外"
+    },
+    {
+     "depth": 9.93,
+     "n_value": 5,
+     "is_target": true,
+     "fc": 34.7,
+     "sigma_v": 182.11,
+     "sigma_v_eff": 141.636,
+     "n1": 4.01633,
+     "c_fc": 1.82333,
+     "na": 9.35674,
+     "rl": 0.21449,
+     "cw": 1.3778,
+     "r": 0.29552,
+     "rd": 0.85105,
+     "l": 0.8754,
+     "fl": 0.33758,
+     "liquefies": true
+    },
+    {
+     "depth": 10.93,
+     "n_value": 4,
+     "is_target": true,
+     "fc": 22.6,
+     "sigma_v": 199.11,
+     "sigma_v_eff": 148.836,
+     "n1": 3.10735,
+     "c_fc": 1.42,
+     "na": 5.44984,
+     "rl": 0.17552,
+     "cw": 1.24922,
+     "r": 0.21926,
+     "rd": 0.83605,
+     "l": 0.89476,
+     "fl": 0.24505,
+     "liquefies": true
+    }
+   ],
+   "pl": 11.2996
+  },
+  {
+   "boring_id": 762777,
+   "seismic_id": "L2-I",
+   "khg": 0.6,
+   "points": [
+    {
+     "depth": 1.8,
+     "n_value": 5,
+     "is_target": false,
+     "reason": "地下水位3.74mより浅く不飽和のため条件1不成立、かつFC試料なし"
+    },
+    {
+     "depth": 2.3,
+     "n_value": 4,
+     "is_target": false,
+     "reason": "地下水位3.74mより浅く不飽和のため条件1不成立、かつFC試料なし"
+    },
+    {
+     "depth": 3.3,
+     "n_value": 4,
+     "is_target": false,
+     "reason": "地下水位3.74mより浅く不飽和のため条件1不成立（FC=95.0%>35%でもある）"
+    },
+    {
+     "depth": 4.3,
+     "n_value": 1,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外"
+    },
+    {
+     "depth": 5.3,
+     "n_value": 1,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外"
+    },
+    {
+     "depth": 6.3,
+     "n_value": 4,
+     "is_target": false,
+     "reason": "粒度からFC=80.6%（シルト46.3+粘土34.3）>35%のため条件2不成立"
+    },
+    {
+     "depth": 7.3,
+     "n_value": 16,
+     "is_target": true,
+     "fc": 24.5,
+     "sigma_v": 113.65,
+     "sigma_v_eff": 78.762,
+     "n1": 18.2842,
+     "c_fc": 1.48333,
+     "na": 28.3155,
+     "rl": 0.6142,
+     "cw": 1.0,
+     "r": 0.6142,
+     "rd": 0.8905,
+     "l": 0.77097,
+     "fl": 0.79666,
+     "liquefies": true
+    },
+    {
+     "depth": 8.3,
+     "n_value": 11,
+     "is_target": true,
+     "fc": 15.7,
+     "sigma_v": 131.65,
+     "sigma_v_eff": 86.962,
+     "n1": 11.9137,
+     "c_fc": 1.19,
+     "na": 14.6466,
+     "rl": 0.25889,
+     "cw": 1.0,
+     "r": 0.25889,
+     "rd": 0.8755,
+     "l": 0.79524,
+     "fl": 0.32555,
+     "liquefies": true
+    },
+    {
+     "depth": 9.3,
+     "n_value": 12,
+     "is_target": true,
+     "fc": 18.9,
+     "sigma_v": 149.65,
+     "sigma_v_eff": 95.162,
+     "n1": 12.3515,
+     "c_fc": 1.29667,
+     "na": 16.7486,
+     "rl": 0.27699,
+     "cw": 1.0,
+     "r": 0.27699,
+     "rd": 0.8605,
+     "l": 0.81192,
+     "fl": 0.34116,
+     "liquefies": true
+    },
+    {
+     "depth": 10.3,
+     "n_value": 8,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外"
+    },
+    {
+     "depth": 11.3,
+     "n_value": 2,
+     "is_target": false,
+     "reason": "FC=93.5%>35%のため条件2不成立"
+    },
+    {
+     "depth": 12.3,
+     "n_value": 3,
+     "is_target": false,
+     "reason": "FC=62.9%>35%のため条件2不成立"
+    },
+    {
+     "depth": 13.3,
+     "n_value": 5,
+     "is_target": true,
+     "fc": 31.7,
+     "sigma_v": 218.9,
+     "sigma_v_eff": 125.212,
+     "n1": 4.35424,
+     "c_fc": 1.72333,
+     "na": 9.29044,
+     "rl": 0.21388,
+     "cw": 1.0,
+     "r": 0.21388,
+     "rd": 0.8005,
+     "l": 0.83968,
+     "fl": 0.25472,
+     "liquefies": true
+    },
+    {
+     "depth": 14.3,
+     "n_value": 39,
+     "is_target": true,
+     "fc": 32.5,
+     "sigma_v": 236.9,
+     "sigma_v_eff": 133.412,
+     "n1": 32.5939,
+     "c_fc": 1.75,
+     "na": 58.8919,
+     "rl": 44.0579,
+     "cw": 1.0,
+     "r": 44.0579,
+     "rd": 0.7855,
+     "l": 0.83689,
+     "fl": 52.6449,
+     "liquefies": false
+    },
+    {
+     "depth": 15.3,
+     "n_value": 13,
+     "is_target": true,
+     "fc": 14.8,
+     "sigma_v": 254.9,
+     "sigma_v_eff": 141.612,
+     "n1": 10.4436,
+     "c_fc": 1.16,
+     "na": 12.5098,
+     "rl": 0.24139,
+     "cw": 1.0,
+     "r": 0.24139,
+     "rd": 0.7705,
+     "l": 0.83213,
+     "fl": 0.29008,
+     "liquefies": true
+    },
+    {
+     "depth": 16.3,
+     "n_value": 2,
+     "is_target": false,
+     "reason": "FC=70.9%>35%のため条件2不成立"
+    },
+    {
+     "depth": 17.3,
+     "n_value": 2,
+     "is_target": false,
+     "reason": "FC=71.0%>35%のため条件2不成立"
+    },
+    {
+     "depth": 18.3,
+     "n_value": 2,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外"
+    },
+    {
+     "depth": 19.3,
+     "n_value": 2,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外"
+    },
+    {
+     "depth": 20.3,
+     "n_value": 4,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立（FC=98.8%>35%でもある）"
+    },
+    {
+     "depth": 21.3,
+     "n_value": 3,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 22.3,
+     "n_value": 2,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 23.3,
+     "n_value": 3,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 24.3,
+     "n_value": 5,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 25.3,
+     "n_value": 7,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 26.3,
+     "n_value": 9,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 27.3,
+     "n_value": 6,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 28.3,
+     "n_value": 9,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 29.3,
+     "n_value": 25,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 30.3,
+     "n_value": 60,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立（打撃60回/190mm）"
+    },
+    {
+     "depth": 31.3,
+     "n_value": 15,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 32.3,
+     "n_value": 9,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 33.3,
+     "n_value": 33,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 34.3,
+     "n_value": 60,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立（打撃60回/160mm）"
+    },
+    {
+     "depth": 35.3,
+     "n_value": 60,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立（打撃60回/160mm）"
+    },
+    {
+     "depth": 36.3,
+     "n_value": 60,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立（打撃60回/270mm）"
+    },
+    {
+     "depth": 37.3,
+     "n_value": 51,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 38.3,
+     "n_value": 60,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立（打撃60回/240mm）"
+    },
+    {
+     "depth": 39.3,
+     "n_value": 58,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 40.3,
+     "n_value": 60,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立（打撃60回/240mm）"
+    },
+    {
+     "depth": 41.3,
+     "n_value": 60,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立（打撃60回/220mm）"
+    },
+    {
+     "depth": 42.3,
+     "n_value": 60,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立（打撃60回/190mm）"
+    },
+    {
+     "depth": 43.3,
+     "n_value": 60,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立（打撃60回/160mm）"
+    },
+    {
+     "depth": 44.3,
+     "n_value": 60,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立（打撃60回/200mm）"
+    },
+    {
+     "depth": 45.3,
+     "n_value": 60,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立（打撃60回/170mm）"
+    }
+   ],
+   "pl": 12.9266
+  },
+  {
+   "boring_id": 762777,
+   "seismic_id": "L2-II",
+   "khg": 0.8,
+   "points": [
+    {
+     "depth": 1.8,
+     "n_value": 5,
+     "is_target": false,
+     "reason": "地下水位3.74mより浅く不飽和のため条件1不成立、かつFC試料なし"
+    },
+    {
+     "depth": 2.3,
+     "n_value": 4,
+     "is_target": false,
+     "reason": "地下水位3.74mより浅く不飽和のため条件1不成立、かつFC試料なし"
+    },
+    {
+     "depth": 3.3,
+     "n_value": 4,
+     "is_target": false,
+     "reason": "地下水位3.74mより浅く不飽和のため条件1不成立（FC=95.0%>35%でもある）"
+    },
+    {
+     "depth": 4.3,
+     "n_value": 1,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外"
+    },
+    {
+     "depth": 5.3,
+     "n_value": 1,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外"
+    },
+    {
+     "depth": 6.3,
+     "n_value": 4,
+     "is_target": false,
+     "reason": "粒度からFC=80.6%（シルト46.3+粘土34.3）>35%のため条件2不成立"
+    },
+    {
+     "depth": 7.3,
+     "n_value": 16,
+     "is_target": true,
+     "fc": 24.5,
+     "sigma_v": 113.65,
+     "sigma_v_eff": 78.762,
+     "n1": 18.2842,
+     "c_fc": 1.48333,
+     "na": 28.3155,
+     "rl": 0.6142,
+     "cw": 2.0,
+     "r": 1.2284,
+     "rd": 0.8905,
+     "l": 1.02796,
+     "fl": 1.19499,
+     "liquefies": false
+    },
+    {
+     "depth": 8.3,
+     "n_value": 11,
+     "is_target": true,
+     "fc": 15.7,
+     "sigma_v": 131.65,
+     "sigma_v_eff": 86.962,
+     "n1": 11.9137,
+     "c_fc": 1.19,
+     "na": 14.6466,
+     "rl": 0.25889,
+     "cw": 1.52433,
+     "r": 0.39463,
+     "rd": 0.8755,
+     "l": 1.06032,
+     "fl": 0.37218,
+     "liquefies": true
+    },
+    {
+     "depth": 9.3,
+     "n_value": 12,
+     "is_target": true,
+     "fc": 18.9,
+     "sigma_v": 149.65,
+     "sigma_v_eff": 95.162,
+     "n1": 12.3515,
+     "c_fc": 1.29667,
+     "na": 16.7486,
+     "rl": 0.27699,
+     "cw": 1.58408,
+     "r": 0.43878,
+     "rd": 0.8605,
+     "l": 1.08257,
+     "fl": 0.40532,
+     "liquefies": true
+    },
+    {
+     "depth": 10.3,
+     "n_value": 8,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外"
+    },
+    {
+     "depth": 11.3,
+     "n_value": 2,
+     "is_target": false,
+     "reason": "FC=93.5%>35%のため条件2不成立"
+    },
+    {
+     "depth": 12.3,
+     "n_value": 3,
+     "is_target": false,
+     "reason": "FC=62.9%>35%のため条件2不成立"
+    },
+    {
+     "depth": 13.3,
+     "n_value": 5,
+     "is_target": true,
+     "fc": 31.7,
+     "sigma_v": 218.9,
+     "sigma_v_eff": 125.212,
+     "n1": 4.35424,
+     "c_fc": 1.72333,
+     "na": 9.29044,
+     "rl": 0.21388,
+     "cw": 1.37581,
+     "r": 0.29426,
+     "rd": 0.8005,
+     "l": 1.11957,
+     "fl": 0.26284,
+     "liquefies": true
+    },
+    {
+     "depth": 14.3,
+     "n_value": 39,
+     "is_target": true,
+     "fc": 32.5,
+     "sigma_v": 236.9,
+     "sigma_v_eff": 133.412,
+     "n1": 32.5939,
+     "c_fc": 1.75,
+     "na": 58.8919,
+     "rl": 44.0579,
+     "cw": 2.0,
+     "r": 88.1158,
+     "rd": 0.7855,
+     "l": 1.11585,
+     "fl": 78.9673,
+     "liquefies": false
+    },
+    {
+     "depth": 15.3,
+     "n_value": 13,
+     "is_target": true,
+     "fc": 14.8,
+     "sigma_v": 254.9,
+     "sigma_v_eff": 141.612,
+     "n1": 10.4436,
+     "c_fc": 1.16,
+     "na": 12.5098,
+     "rl": 0.24139,
+     "cw": 1.46658,
+     "r": 0.35401,
+     "rd": 0.7705,
+     "l": 1.10951,
+     "fl": 0.31907,
+     "liquefies": true
+    },
+    {
+     "depth": 16.3,
+     "n_value": 2,
+     "is_target": false,
+     "reason": "FC=70.9%>35%のため条件2不成立"
+    },
+    {
+     "depth": 17.3,
+     "n_value": 2,
+     "is_target": false,
+     "reason": "FC=71.0%>35%のため条件2不成立"
+    },
+    {
+     "depth": 18.3,
+     "n_value": 2,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外"
+    },
+    {
+     "depth": 19.3,
+     "n_value": 2,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外"
+    },
+    {
+     "depth": 20.3,
+     "n_value": 4,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立（FC=98.8%>35%でもある）"
+    },
+    {
+     "depth": 21.3,
+     "n_value": 3,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 22.3,
+     "n_value": 2,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 23.3,
+     "n_value": 3,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 24.3,
+     "n_value": 5,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 25.3,
+     "n_value": 7,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 26.3,
+     "n_value": 9,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 27.3,
+     "n_value": 6,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 28.3,
+     "n_value": 9,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 29.3,
+     "n_value": 25,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 30.3,
+     "n_value": 60,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立（打撃60回/190mm）"
+    },
+    {
+     "depth": 31.3,
+     "n_value": 15,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 32.3,
+     "n_value": 9,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 33.3,
+     "n_value": 33,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 34.3,
+     "n_value": 60,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立（打撃60回/160mm）"
+    },
+    {
+     "depth": 35.3,
+     "n_value": 60,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立（打撃60回/160mm）"
+    },
+    {
+     "depth": 36.3,
+     "n_value": 60,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立（打撃60回/270mm）"
+    },
+    {
+     "depth": 37.3,
+     "n_value": 51,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 38.3,
+     "n_value": 60,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立（打撃60回/240mm）"
+    },
+    {
+     "depth": 39.3,
+     "n_value": 58,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 40.3,
+     "n_value": 60,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立（打撃60回/240mm）"
+    },
+    {
+     "depth": 41.3,
+     "n_value": 60,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立（打撃60回/220mm）"
+    },
+    {
+     "depth": 42.3,
+     "n_value": 60,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立（打撃60回/190mm）"
+    },
+    {
+     "depth": 43.3,
+     "n_value": 60,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立（打撃60回/160mm）"
+    },
+    {
+     "depth": 44.3,
+     "n_value": 60,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立（打撃60回/200mm）"
+    },
+    {
+     "depth": 45.3,
+     "n_value": 60,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立（打撃60回/170mm）"
+    }
+   ],
+   "pl": 10.924
+  },
+  {
+   "boring_id": 765106,
+   "seismic_id": "L2-I",
+   "khg": 0.6,
+   "points": [
+    {
+     "depth": 1.3,
+     "n_value": 6,
+     "is_target": false,
+     "reason": "地下水位1.52mより浅く不飽和のため条件1不成立、かつFC試料なし"
+    },
+    {
+     "depth": 2.3,
+     "n_value": 4,
+     "is_target": true,
+     "fc": 27.9,
+     "sigma_v": 43.8,
+     "sigma_v_eff": 36.156,
+     "n1": 6.40567,
+     "c_fc": 1.59667,
+     "na": 11.7015,
+     "rl": 0.23478,
+     "cw": 1.0,
+     "r": 0.23478,
+     "rd": 0.9655,
+     "l": 0.70177,
+     "fl": 0.33456,
+     "liquefies": true
+    },
+    {
+     "depth": 3.3,
+     "n_value": 6,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外"
+    },
+    {
+     "depth": 4.3,
+     "n_value": 4,
+     "is_target": true,
+     "fc": 6.6,
+     "sigma_v": 81.8,
+     "sigma_v_eff": 54.556,
+     "n1": 5.45939,
+     "c_fc": 1.0,
+     "na": 5.45939,
+     "rl": 0.17563,
+     "cw": 1.0,
+     "r": 0.17563,
+     "rd": 0.9355,
+     "l": 0.8416,
+     "fl": 0.20868,
+     "liquefies": true
+    },
+    {
+     "depth": 5.15,
+     "n_value": 0,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外（ハンマー自沈）"
+    },
+    {
+     "depth": 6.3,
+     "n_value": 4,
+     "is_target": false,
+     "reason": "粒度からFC=48.0%（100-礫0.0-砂52.0）>35%のため条件2不成立"
+    },
+    {
+     "depth": 7.3,
+     "n_value": 9,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外"
+    },
+    {
+     "depth": 8.3,
+     "n_value": 11,
+     "is_target": true,
+     "fc": 10.0,
+     "sigma_v": 150.9,
+     "sigma_v_eff": 84.456,
+     "n1": 12.107,
+     "c_fc": 1.0,
+     "na": 12.107,
+     "rl": 0.23812,
+     "cw": 1.0,
+     "r": 0.23812,
+     "rd": 0.8755,
+     "l": 0.93857,
+     "fl": 0.25371,
+     "liquefies": true
+    },
+    {
+     "depth": 9.3,
+     "n_value": 9,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外"
+    },
+    {
+     "depth": 10.3,
+     "n_value": 20,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外"
+    },
+    {
+     "depth": 11.3,
+     "n_value": 18,
+     "is_target": true,
+     "fc": 15.2,
+     "sigma_v": 205.9,
+     "sigma_v_eff": 110.056,
+     "n1": 16.9947,
+     "c_fc": 1.17333,
+     "na": 20.3686,
+     "rl": 0.31194,
+     "cw": 1.0,
+     "r": 0.31194,
+     "rd": 0.8305,
+     "l": 0.93225,
+     "fl": 0.33461,
+     "liquefies": true
+    },
+    {
+     "depth": 12.3,
+     "n_value": 40,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外"
+    },
+    {
+     "depth": 13.3,
+     "n_value": 22,
+     "is_target": true,
+     "fc": 14.3,
+     "sigma_v": 243.9,
+     "sigma_v_eff": 128.456,
+     "n1": 18.8455,
+     "c_fc": 1.14333,
+     "na": 21.9007,
+     "rl": 0.3341,
+     "cw": 1.0,
+     "r": 0.3341,
+     "rd": 0.8005,
+     "l": 0.91195,
+     "fl": 0.36635,
+     "liquefies": true
+    },
+    {
+     "depth": 14.3,
+     "n_value": 14,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外"
+    },
+    {
+     "depth": 15.3,
+     "n_value": 21,
+     "is_target": true,
+     "fc": 11.8,
+     "sigma_v": 281.9,
+     "sigma_v_eff": 146.856,
+     "n1": 16.4625,
+     "c_fc": 1.06,
+     "na": 17.5985,
+     "rl": 0.28429,
+     "cw": 1.0,
+     "r": 0.28429,
+     "rd": 0.7705,
+     "l": 0.88742,
+     "fl": 0.32036,
+     "liquefies": true
+    },
+    {
+     "depth": 16.3,
+     "n_value": 12,
+     "is_target": true,
+     "fc": 8.4,
+     "sigma_v": 300.65,
+     "sigma_v_eff": 155.806,
+     "n1": 9.0343,
+     "c_fc": 1.0,
+     "na": 9.0343,
+     "rl": 0.21154,
+     "cw": 1.0,
+     "r": 0.21154,
+     "rd": 0.7555,
+     "l": 0.87471,
+     "fl": 0.24184,
+     "liquefies": true
+    },
+    {
+     "depth": 17.3,
+     "n_value": 22,
+     "is_target": true,
+     "fc": 8.4,
+     "sigma_v": 318.85,
+     "sigma_v_eff": 164.206,
+     "n1": 15.9689,
+     "c_fc": 1.0,
+     "na": 15.9689,
+     "rl": 0.27036,
+     "cw": 1.0,
+     "r": 0.27036,
+     "rd": 0.7405,
+     "l": 0.86273,
+     "fl": 0.31337,
+     "liquefies": true
+    },
+    {
+     "depth": 18.3,
+     "n_value": 20,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外"
+    },
+    {
+     "depth": 19.3,
+     "n_value": 14,
+     "is_target": true,
+     "fc": 9.7,
+     "sigma_v": 354.85,
+     "sigma_v_eff": 180.606,
+     "n1": 9.49698,
+     "c_fc": 1.0,
+     "na": 9.49698,
+     "rl": 0.21575,
+     "cw": 1.0,
+     "r": 0.21575,
+     "rd": 0.7105,
+     "l": 0.83758,
+     "fl": 0.25759,
+     "liquefies": true
+    },
+    {
+     "depth": 20.3,
+     "n_value": 16,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立、かつFC不明"
+    },
+    {
+     "depth": 21.3,
+     "n_value": 14,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 22.3,
+     "n_value": 20,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 23.3,
+     "n_value": 33,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 24.3,
+     "n_value": 31,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 25.3,
+     "n_value": 26,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 26.3,
+     "n_value": 35,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 27.3,
+     "n_value": 17,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 28.3,
+     "n_value": 27,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 29.3,
+     "n_value": 33,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 30.3,
+     "n_value": 31,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 31.3,
+     "n_value": 42,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 32.3,
+     "n_value": 30,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 33.3,
+     "n_value": 27,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    }
+   ],
+   "pl": 25.2184
+  },
+  {
+   "boring_id": 765106,
+   "seismic_id": "L2-II",
+   "khg": 0.8,
+   "points": [
+    {
+     "depth": 1.3,
+     "n_value": 6,
+     "is_target": false,
+     "reason": "地下水位1.52mより浅く不飽和のため条件1不成立、かつFC試料なし"
+    },
+    {
+     "depth": 2.3,
+     "n_value": 4,
+     "is_target": true,
+     "fc": 27.9,
+     "sigma_v": 43.8,
+     "sigma_v_eff": 36.156,
+     "n1": 6.40567,
+     "c_fc": 1.59667,
+     "na": 11.7015,
+     "rl": 0.23478,
+     "cw": 1.44479,
+     "r": 0.33921,
+     "rd": 0.9655,
+     "l": 0.9357,
+     "fl": 0.36252,
+     "liquefies": true
+    },
+    {
+     "depth": 3.3,
+     "n_value": 6,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外"
+    },
+    {
+     "depth": 4.3,
+     "n_value": 4,
+     "is_target": true,
+     "fc": 6.6,
+     "sigma_v": 81.8,
+     "sigma_v_eff": 54.556,
+     "n1": 5.45939,
+     "c_fc": 1.0,
+     "na": 5.45939,
+     "rl": 0.17563,
+     "cw": 1.24957,
+     "r": 0.21946,
+     "rd": 0.9355,
+     "l": 1.12213,
+     "fl": 0.19557,
+     "liquefies": true
+    },
+    {
+     "depth": 5.15,
+     "n_value": 0,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外（ハンマー自沈）"
+    },
+    {
+     "depth": 6.3,
+     "n_value": 4,
+     "is_target": false,
+     "reason": "粒度からFC=48.0%（100-礫0.0-砂52.0）>35%のため条件2不成立"
+    },
+    {
+     "depth": 7.3,
+     "n_value": 9,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外"
+    },
+    {
+     "depth": 8.3,
+     "n_value": 11,
+     "is_target": true,
+     "fc": 10.0,
+     "sigma_v": 150.9,
+     "sigma_v_eff": 84.456,
+     "n1": 12.107,
+     "c_fc": 1.0,
+     "na": 12.107,
+     "rl": 0.23812,
+     "cw": 1.4558,
+     "r": 0.34665,
+     "rd": 0.8755,
+     "l": 1.25143,
+     "fl": 0.27701,
+     "liquefies": true
+    },
+    {
+     "depth": 9.3,
+     "n_value": 9,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外"
+    },
+    {
+     "depth": 10.3,
+     "n_value": 20,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外"
+    },
+    {
+     "depth": 11.3,
+     "n_value": 18,
+     "is_target": true,
+     "fc": 15.2,
+     "sigma_v": 205.9,
+     "sigma_v_eff": 110.056,
+     "n1": 16.9947,
+     "c_fc": 1.17333,
+     "na": 20.3686,
+     "rl": 0.31194,
+     "cw": 1.6994,
+     "r": 0.53011,
+     "rd": 0.8305,
+     "l": 1.243,
+     "fl": 0.42648,
+     "liquefies": true
+    },
+    {
+     "depth": 12.3,
+     "n_value": 40,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外"
+    },
+    {
+     "depth": 13.3,
+     "n_value": 22,
+     "is_target": true,
+     "fc": 14.3,
+     "sigma_v": 243.9,
+     "sigma_v_eff": 128.456,
+     "n1": 18.8455,
+     "c_fc": 1.14333,
+     "na": 21.9007,
+     "rl": 0.3341,
+     "cw": 1.77252,
+     "r": 0.59219,
+     "rd": 0.8005,
+     "l": 1.21593,
+     "fl": 0.48703,
+     "liquefies": true
+    },
+    {
+     "depth": 14.3,
+     "n_value": 14,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外"
+    },
+    {
+     "depth": 15.3,
+     "n_value": 21,
+     "is_target": true,
+     "fc": 11.8,
+     "sigma_v": 281.9,
+     "sigma_v_eff": 146.856,
+     "n1": 16.4625,
+     "c_fc": 1.06,
+     "na": 17.5985,
+     "rl": 0.28429,
+     "cw": 1.60815,
+     "r": 0.45718,
+     "rd": 0.7705,
+     "l": 1.18322,
+     "fl": 0.38639,
+     "liquefies": true
+    },
+    {
+     "depth": 16.3,
+     "n_value": 12,
+     "is_target": true,
+     "fc": 8.4,
+     "sigma_v": 300.65,
+     "sigma_v_eff": 155.806,
+     "n1": 9.0343,
+     "c_fc": 1.0,
+     "na": 9.0343,
+     "rl": 0.21154,
+     "cw": 1.36809,
+     "r": 0.28941,
+     "rd": 0.7555,
+     "l": 1.16628,
+     "fl": 0.24815,
+     "liquefies": true
+    },
+    {
+     "depth": 17.3,
+     "n_value": 22,
+     "is_target": true,
+     "fc": 8.4,
+     "sigma_v": 318.85,
+     "sigma_v_eff": 164.206,
+     "n1": 15.9689,
+     "c_fc": 1.0,
+     "na": 15.9689,
+     "rl": 0.27036,
+     "cw": 1.56217,
+     "r": 0.42234,
+     "rd": 0.7405,
+     "l": 1.1503,
+     "fl": 0.36716,
+     "liquefies": true
+    },
+    {
+     "depth": 18.3,
+     "n_value": 20,
+     "is_target": false,
+     "reason": "対応する土質試験がなくFC不明のため条件2を検証できず対象外"
+    },
+    {
+     "depth": 19.3,
+     "n_value": 14,
+     "is_target": true,
+     "fc": 9.7,
+     "sigma_v": 354.85,
+     "sigma_v_eff": 180.606,
+     "n1": 9.49698,
+     "c_fc": 1.0,
+     "na": 9.49698,
+     "rl": 0.21575,
+     "cw": 1.38198,
+     "r": 0.29817,
+     "rd": 0.7105,
+     "l": 1.11678,
+     "fl": 0.26699,
+     "liquefies": true
+    },
+    {
+     "depth": 20.3,
+     "n_value": 16,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立、かつFC不明"
+    },
+    {
+     "depth": 21.3,
+     "n_value": 14,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 22.3,
+     "n_value": 20,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 23.3,
+     "n_value": 33,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 24.3,
+     "n_value": 31,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 25.3,
+     "n_value": 26,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 26.3,
+     "n_value": 35,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 27.3,
+     "n_value": 17,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 28.3,
+     "n_value": 27,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 29.3,
+     "n_value": 33,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 30.3,
+     "n_value": 31,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 31.3,
+     "n_value": 42,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 32.3,
+     "n_value": 30,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    },
+    {
+     "depth": 33.3,
+     "n_value": 27,
+     "is_target": false,
+     "reason": "深度20m超のため条件1不成立"
+    }
+   ],
+   "pl": 23.8834
+  }
+ ]
+}
