@@ -45,6 +45,9 @@ def main() -> int:
 
     work = {t: costmod.workload(t) for t in tasks}
     costs = {t: costmod.load(t) for t in tasks}
+    for t in tasks:
+        if costs[t]:
+            costmod.require_env(t)
 
     print("== 仕事量とコストの伸び ==")
     print()

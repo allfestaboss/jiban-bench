@@ -32,6 +32,12 @@ def render(task_id: str) -> int:
     costs = costmod.load(task_id)
     meta = costmod.meta(task_id)
     work = costmod.workload(task_id)
+
+    # コストを表に出すなら、何で測ったかが分かっていること。
+    # 欠測（測っていない）と未記録（測ったが環境を書いていない）は別物で、
+    # 後者を "-" で流すと、後から見て区別がつかなくなる。
+    if costs:
+        costmod.require_env(task_id)
     units = work["targets"]
 
     head = f"== {task_id} =="
