@@ -1,0 +1,30 @@
+{
+ "task": "T001",
+ "kind": "**事後記録であって凍結ではない。**過去を保証しない。これから先の改変を検出できるようにするだけである",
+ "answers_at_record": [
+  "armA.json",
+  "armB.json",
+  "armC.json",
+  "armD.json"
+ ],
+ "arms_prompt_recorded": false,
+ "hard": {
+  "tasks/T001/task.json": "b85a7247a5606a045d22c9fbc63d593f599d07ed5354df9a8b4311f4fa41fb4c",
+  "reference/T001.json": "769140e5a704a61d07120ae0ac6d9c481062c729d129c33841be1db586f2e694"
+ },
+ "soft": {
+  "bench/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "bench/boring.py": "b301d4ce679ef0c0a6228b000559ea00e31475e4e21e28ffa9b36a04b013f096",
+  "bench/build_ref.py": "53f416712bb000e3fab5c3297eff8bb26cd22e9b5217e64cd9deee2346db1a0a",
+  "bench/check.py": "b3c4174101fac984a954de4c518e7887009f39cd5f5989a7e109d543475a3077",
+  "bench/cost.py": "5441776c359300ddd881e49f87943d33ce36bd7ad4f6b90d3649d304eb7fdf99",
+  "bench/kunijiban.py": "d6340208abe76b4d6a30c241411f088de9ab2bcc960fe753b37cc0a86dff93cc",
+  "bench/leak.py": "d69fadc5ceb84537af429277d032ccd96bb2bf68eb6fba566eef31b9294f187a",
+  "bench/liquefaction.py": "10590f521b34315d29f00372e585461e165d1e295ba0e91c6ff7fca1370bff94",
+  "bench/report.py": "542299b9d9101a9660b50c111135aaf29cc2a77154d2fce55f52443c84e65710",
+  "bench/selfcheck.py": "fca045a25c4e2aa7719dc4270fcef649ddbd3c681dff69c11f372cc044c54441",
+  "bench/summary.py": "29596d6c8910bbbfdd5d3812494247bf376809494b992dd8c02b258f799ef586",
+  "bench/validate.py": "8968a2785322aa99bae645fcd494285efb71b22951d34d9333353eaa0e8a5124",
+  "checker/adversarial.py": "13fbc751001ebd72b72292cd18133aa28e4d1296b1de8063a950da218698888a"
+ }
+}
