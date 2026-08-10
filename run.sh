@@ -27,6 +27,10 @@ for T in "${TASKS[@]}"; do
   echo "較正OK: $(grep '較正:' "out/${T}_selfcheck.txt")"
 
   # (2) 敵対テスト。採点器が騙されないか。
+  $PY -m bench.leak "$T" > "out/${T}_leak.txt" || {
+    echo "課題文の照合に失敗。out/${T}_leak.txt を見ること。"; exit 1; }
+  echo "課題文OK: $(grep -c '^  \[漏れ\]' "out/${T}_leak.txt") 件"
+
   $PY checker/adversarial.py "$T" > "out/${T}_adversarial.txt" || {
     echo "敵対テストに失敗。out/${T}_adversarial.txt を見ること。"; exit 1; }
   echo "敵対OK: $(grep -c '^\[OK' "out/${T}_adversarial.txt") ケース"
