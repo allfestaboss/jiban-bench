@@ -56,3 +56,6 @@ done
 echo
 echo "詳細: out/<TASK>.json  敵対: out/<TASK>_adversarial.txt"
 echo "課題をまたいだコストの伸び: python3 -m bench.report"
+
+# 公開メタデータの版ズレ（Zenodo は .zenodo.json を権威として読む）
+$PY bench/release_check.py || exit 1
